@@ -32114,6 +32114,167 @@ document.getElementById('jtThemeToggle').addEventListener('click',function(){
   });
 })();
 </script>
+<script id="jt-sso">
+/* ── Single sign-on with the main JOYTREE site ─────────────────────────────────
+ * Signed in on joytree.site => signed in here (account created on first visit).
+ * Flow: hidden iframe -> joytree.site/sso-bridge.html -> one-time ticket ->
+ *       our server (/auth/sso) redeems it -> panel user. See server.js. */
+(function () {
+  var host = location.hostname;
+  var MAIN_ORIGIN = window.JT_MAIN_ORIGIN ||
+    (/^client\./.test(host) ? location.protocol + '//' + location.host.replace(/^client\./, '') : 'https://joytree.site');
+  var BRIDGE = MAIN_ORIGIN + '/sso-bridge.html';
+  var running = false;
+
+  function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  function overlay(on) {
+    var el = document.getElementById('jtSsoOverlay');
+    if (!on) { if (el) el.remove(); return; }
+    if (el) return;
+    el = document.createElement('div');
+    el.id = 'jtSsoOverlay';
+    el.style.cssText = 'position:fixed;inset:0;z-index:999998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--jt-bg);color:var(--jt-text-muted);font:500 14px system-ui,sans-serif;';
+    el.innerHTML = '<div style="width:28px;height:28px;border:3px solid var(--jt-border);border-top-color:var(--jt-accent);border-radius:50%;animation:jtSsoSpin .8s linear infinite"></div>Signing you in with JOYTREE…' +
+      '<style>@keyframes jtSsoSpin{to{transform:rotate(360deg)}}</style>';
+    document.body.appendChild(el);
+  }
+
+  function askBridge() {
+    return new Promise(function (resolve) {
+      var nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      var f = document.createElement('iframe');
+      f.src = BRIDGE; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+      f.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden;';
+      var done = false, timer;
+      function finish(v) {
+        if (done) return; done = true;
+        window.removeEventListener('message', onMsg); clearTimeout(timer);
+        try { f.remove(); } catch (e) {}
+        resolve(v);
+      }
+      function onMsg(ev) {
+        if (ev.origin !== MAIN_ORIGIN) return;
+        var d = ev.data;
+        if (!d || d.type !== 'jt-sso-response' || d.nonce !== nonce) return;
+        finish(d);
+      }
+      window.addEventListener('message', onMsg);
+      f.onload = function () {
+        try { f.contentWindow.postMessage({ type: 'jt-sso-request', nonce: nonce }, MAIN_ORIGIN); }
+        catch (e) { finish({ ok: false, reason: 'error' }); }
+      };
+      timer = setTimeout(function () { finish({ ok: false, reason: 'timeout' }); }, 6000);
+      document.body.appendChild(f);
+    });
+  }
+
+  async function completeLogin(attrs, isNew) {
+    user = Object.assign({}, attrs, { id: attrs.id });
+    window._loginProvider = 'joytree';
+    store('loginProvider', 'joytree');
+    isAdmin = (typeof ADMIN_CONFIG !== 'undefined' && !ADMIN_CONFIG.useRootAdminFlag)
+      ? user.email === ADMIN_CONFIG.adminEmail
+      : (user.root_admin === true || user.root_admin === 1);
+    store('user', JSON.stringify(user));
+    store('isAdmin', String(isAdmin));
+    store('jt_sso_paused', null);
+
+    // same welcome tickets the register / Google / GitHub flows give a new account
+    var tk = 'tickets_' + user.id, rk = 'registrationWeek_' + user.id;
+    if (!load(rk)) {
+      var now = new Date();
+      store(rk, now.getFullYear() + '-W' + Math.ceil((((now - new Date(now.getFullYear(), 0, 1)) / 86400000) + 1) / 7));
+      store(tk, '10');
+      if (window.firebaseDatabase) {
+        try {
+          window.firebaseDatabase.ref('users/' + user.id + '/tickets').set(10);
+          window.firebaseDatabase.ref('users/' + user.id + '/email').set(user.email);
+          window.firebaseDatabase.ref('users/' + user.id + '/username').set(user.username);
+        } catch (e) {}
+      }
+    }
+    if (typeof loadTickets === 'function') loadTickets();
+    if (typeof loadServers === 'function') await loadServers();
+    if (typeof updateUI === 'function') updateUI();
+    if (isNew) {
+      fetch(PROXY_BASE + '/auth/welcome-email', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: user.email, name: user.first_name || user.username, username: user.username })
+      }).catch(function () {});
+    }
+    var a = document.getElementById('authPage'); if (a) a.classList.remove('active');
+    if (typeof openServicePage === 'function') openServicePage();
+    if (typeof dmToast === 'function') dmToast('✅ Signed in with JOYTREE as ' + (user.username || user.email));
+  }
+
+  /* interactive = the person pressed "Continue with JOYTREE" */
+  async function run(interactive) {
+    if (running) return; running = true;
+    var saved = null; try { saved = JSON.parse(load('user') || 'null'); } catch (e) {}
+    var provider = load('loginProvider');
+    var showOverlay = !saved || interactive;
+    if (showOverlay) overlay(true);
+    try {
+      var r = await askBridge();
+      if (r && r.ok && r.ticket) {
+        var sameAccount = saved && String(saved.email || '').toLowerCase() === String(r.email || '').toLowerCase();
+        if (sameAccount) return;                                   // already signed in as this person
+        if (saved && provider !== 'joytree') return;               // signed in another way: leave it alone
+        var resp = await fetch(PROXY_BASE + '/auth/sso', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ticket: r.ticket })
+        });
+        var j = await resp.json().catch(function () { return {}; });
+        if (j && j.success && j.user) { await completeLogin(j.user, !!j.isNew); }
+        else if (interactive && typeof dmToast === 'function') dmToast('❌ Could not sign in with JOYTREE. Try again.');
+      } else if (r && r.reason === 'logged_out') {
+        store('jt_sso_paused', null);                              // next sign-in on the main site signs in here again
+        if (saved && provider === 'joytree') {                     // signed out of JOYTREE => sign out here too
+          (_logout || window.logout)();                            // original logout: do NOT mark SSO as paused
+          store('jt_sso_paused', null);
+        } else if (interactive) {
+          location.href = MAIN_ORIGIN + '/';                       // not signed in over there yet: go sign in / sign up
+        }
+      }
+    } catch (e) {
+      console.warn('[SSO]', e && e.message);
+    } finally {
+      overlay(false); running = false;
+    }
+  }
+
+  // An explicit logout here should stick (otherwise SSO signs the person straight back in on reload)
+  var _logout = window.logout;
+  if (typeof _logout === 'function') {
+    window.logout = function () {
+      var r = _logout.apply(this, arguments);
+      store('jt_sso_paused', '1');
+      return r;
+    };
+  }
+
+  function addButton() {
+    var box = document.querySelector('#authPage .page-container');
+    if (!box || document.getElementById('jtSsoBtn')) return;
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'margin:0 0 1.25rem;padding:1rem;border:1px solid var(--jt-border);border-radius:10px;background:var(--jt-surface);text-align:center;';
+    wrap.innerHTML = '<button type="button" id="jtSsoBtn" class="btn btn-primary" style="width:100%;padding:0.75rem;">Continue with JOYTREE</button>' +
+      '<div style="margin-top:.6rem;font-size:.8rem;color:var(--jt-text-muted);">Use your joytree.site account. New here? Sign up on joytree.site and you will be signed in here automatically.</div>';
+    var header = box.querySelector('.page-header');
+    if (header && header.nextSibling) box.insertBefore(wrap, header.nextSibling); else box.appendChild(wrap);
+    document.getElementById('jtSsoBtn').addEventListener('click', function () { store('jt_sso_paused', null); run(true); });
+  }
+
+  window.jtSso = { run: run };
+  window.addEventListener('DOMContentLoaded', function () {
+    addButton();
+    if (load('jt_sso_paused') === '1') return;   // person signed out here on purpose
+    run(false);
+  });
+})();
+</script>
 </body>
 </html>
 <!-- INJECTED: Final professional fixes -->
