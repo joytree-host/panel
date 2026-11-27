@@ -476,6 +476,90 @@ const PANELS = {
 // (Logo images served directly from uguu.se CDN — no local routes needed)
 
 // ─── Health check (Render needs this) ────────────────────────────────────────
+// ─── Single sign-on from the main JOYTREE site ───────────────────────────────
+// The browser gets a one-time ticket from the main site (via sso-bridge.html);
+// we redeem it server-to-server with a shared secret, so the email we act on is
+// the one the main site verified. Then we find (or create) the Pterodactyl user.
+//   env: SSO_SHARED_SECRET  (same value as on the main site)   MAIN_SITE_URL
+const crypto = require('crypto');
+const MAIN_SITE_URL    = String(process.env.MAIN_SITE_URL || 'https://joytree.site').replace(/\/+$/, '');
+const SSO_SHARED_SECRET = String(process.env.SSO_SHARED_SECRET || '');
+const _ssoHits = new Map(); // ip -> [timestamps]
+
+async function _pteroFindUser(p, email) {
+  const r = await fetch(`${p.baseUrl}/api/application/users?filter[email]=${encodeURIComponent(email)}`, {
+    headers: { Accept: 'application/json', Authorization: `Bearer ${p.apiKey}` }
+  });
+  if (!r.ok) throw new Error('lookup_http_' + r.status);
+  const j = await r.json();
+  const hit = (j.data || []).find(d => String(d.attributes.email).toLowerCase() === email);
+  return hit ? hit.attributes : null;
+}
+
+async function _pteroCreateUser(p, email, name) {
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  const first = (parts[0] || email.split('@')[0] || 'Joytree').slice(0, 60);
+  const last  = (parts.slice(1).join(' ') || 'User').slice(0, 60);
+  let base = email.split('@')[0].replace(/[^a-z0-9_.-]/gi, '').toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '');
+  if (base.length < 3) base = 'jt' + base;
+  base = base.slice(0, 40);
+  // random password nobody knows: the account is only ever reached through SSO / the panel's own OTP login
+  const password = crypto.randomBytes(24).toString('base64url') + 'Aa1!';
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const username = attempt === 0 ? base : base + '_' + crypto.randomBytes(2).toString('hex');
+    const r = await fetch(`${p.baseUrl}/api/application/users`, {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json', Authorization: `Bearer ${p.apiKey}` },
+      body: JSON.stringify({ email, username, first_name: first, last_name: last, password })
+    });
+    if (r.ok) { const j = await r.json(); return j.attributes; }
+    if (r.status !== 422) throw new Error('create_http_' + r.status);
+    // 422 = username (or email) already taken. If the email now exists, use it; else retry with a suffix.
+    const existing = await _pteroFindUser(p, email).catch(() => null);
+    if (existing) return existing;
+  }
+  throw new Error('create_failed');
+}
+
+app.post('/auth/sso', async (req, res) => {
+  try {
+    if (!SSO_SHARED_SECRET) return res.status(503).json({ success: false, error: 'sso_not_configured' });
+    const ip = req.headers['x-forwarded-for'] ? String(req.headers['x-forwarded-for']).split(',')[0].trim() : req.ip;
+    const now = Date.now();
+    const hits = (_ssoHits.get(ip) || []).filter(t => now - t < 60000);
+    if (hits.length >= 20) return res.status(429).json({ success: false, error: 'rate_limited' });
+    hits.push(now); _ssoHits.set(ip, hits);
+
+    const ticket = String((req.body && req.body.ticket) || '');
+    if (!/^[a-f0-9]{64}$/.test(ticket)) return res.status(400).json({ success: false, error: 'bad_ticket' });
+
+    const r = await fetch(`${MAIN_SITE_URL}/api/auth/sso/redeem`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-SSO-Secret': SSO_SHARED_SECRET },
+      body: JSON.stringify({ ticket })
+    });
+    if (!r.ok) return res.status(401).json({ success: false, error: 'ticket_rejected' });
+    const who = await r.json();
+    const email = String(who.email || '').trim().toLowerCase();
+    if (!who.ok || !who.emailVerified || !email.includes('@')) return res.status(401).json({ success: false, error: 'ticket_rejected' });
+
+    let user = null, isNew = false;
+    for (const p of Object.values(PANELS)) {
+      try {
+        let u = await _pteroFindUser(p, email);
+        if (!u) { u = await _pteroCreateUser(p, email, who.name); if (!user) isNew = true; }
+        if (!user) user = u;           // first panel is the primary
+      } catch (e) { console.error('[SSO] panel', p.baseUrl, e.message); }
+    }
+    if (!user) return res.status(502).json({ success: false, error: 'panel_unavailable' });
+    console.log('[SSO] signed in', email, isNew ? '(new account)' : '');
+    res.json({ success: true, isNew, user });
+  } catch (err) {
+    console.error('[SSO] error:', err.message);
+    res.status(500).json({ success: false, error: 'sso_failed' });
+  }
+});
+
 app.get('/health', (req, res) => res.json({ ok: true }));
 
 // ─── Cloudflare DNS endpoint (Smart detection) ───────────────────────────────
