@@ -53,7 +53,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
     <!-- Chart.js for Enhanced Analytics -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <!-- Cloudflare Turnstile (bot protection) -->
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <!-- Turnstile script disabled (VERIFICATION_ENABLED=false). Re-add to turn the human check back on: <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script> -->
     <script src="https://accounts.google.com/gsi/client" async defer onload="if(typeof _initGoogle==='function')_initGoogle();"></script>
     <style>
         
@@ -11153,6 +11153,15 @@ input:focus, select:focus, textarea:focus {
         // Go to dash.cloudflare.com → Turnstile → Add widget → copy the Site Key here
         // Use your SECRET KEY only on a server — never put it in client-side code
         const TURNSTILE_SITEKEY = '0x4AAAAAACwac75TLwUTwFyU';
+
+        // ── TEMPORARY while no real Pterodactyl panel is connected ─────────────
+        // VERIFICATION_ENABLED: Cloudflare Turnstile "human check" on login / register / tickets / create server.
+        //   false = off. To bring it back set true AND restore the Turnstile <script> in <head>.
+        const VERIFICATION_ENABLED = false;
+        // DEMO_LOGIN: typing this email on the Login (or Register) form opens a fake test session: no password,
+        //   no email code, no panel needed. The fake account has id -1 so it can never match a real panel user.
+        //   REMOVE (enabled:false) before going live.
+        const DEMO_LOGIN = { enabled: true, email: 'projectvpn89@gmail.com', admin: false };
         // ───────────────────────────────────────────────────────────────────────
         // ─────────────────────────────────────────────────────────────────────
         
@@ -13096,7 +13105,7 @@ input:focus, select:focus, textarea:focus {
         // drive the flow via google.accounts.id.prompt() instead.
         function _googleBtnHTML() {
             return '<button type="button" onclick="_googleSignInFallback()" '
-                + 'style="width:100%;padding:0.75rem 1rem;background:var(--jt-btn-bg);border:1.5px solid rgba(66,133,244,0.5);'
+                + 'style="width:100%;padding:0.75rem 1rem;background:var(--jt-btn-bg);border:1.5px solid var(--jt-btn-border);'
                 + 'color:var(--jt-btn-fg);border-radius:24px;cursor:pointer;font-size:0.88rem;font-weight:600;'
                 + 'display:flex;align-items:center;justify-content:center;gap:0.65rem;'
                 + 'transition:background 0.2s,border-color 0.2s;letter-spacing:0.01em;" '
@@ -15619,10 +15628,16 @@ input:focus, select:focus, textarea:focus {
         async function handleLogin(e) {
             e.preventDefault();
 
+            // Demo / test login (no panel, no email code). See DEMO_LOGIN near the top.
+            if (DEMO_LOGIN.enabled) {
+                var _de = (document.getElementById('loginEmail') || {}).value || '';
+                if (_de.trim().toLowerCase() === DEMO_LOGIN.email.toLowerCase()) return _demoLogin();
+            }
+
             // ── Cloudflare Turnstile check ──────────────────────────────────
             const loginTurnstileEl = document.querySelector('#loginTurnstile [name="cf-turnstile-response"]');
             const loginToken = loginTurnstileEl ? loginTurnstileEl.value : '';
-            if (!loginToken) {
+            if (VERIFICATION_ENABLED && !loginToken) {
                 msg('loginMsg', '⚠️ Please complete the human verification (Turnstile) before logging in.', 'error');
                 return;
             }
@@ -15711,10 +15726,15 @@ input:focus, select:focus, textarea:focus {
         async function handleRegister(e) {
             e.preventDefault();
 
+            if (DEMO_LOGIN.enabled) {
+                var _dr = (document.getElementById('regEmail') || {}).value || '';
+                if (_dr.trim().toLowerCase() === DEMO_LOGIN.email.toLowerCase()) return _demoLogin();
+            }
+
             // ── Cloudflare Turnstile check ──────────────────────────────────
             const regTurnstileEl = document.querySelector('#registerTurnstile [name="cf-turnstile-response"]');
             const regToken = regTurnstileEl ? regTurnstileEl.value : '';
-            if (!regToken) {
+            if (VERIFICATION_ENABLED && !regToken) {
                 msg('regMsg', '⚠️ Please complete the human verification (Turnstile) before registering.', 'error');
                 return;
             }
@@ -16103,7 +16123,7 @@ input:focus, select:focus, textarea:focus {
             // ── Cloudflare Turnstile check ──────────────────────────────────
             const ticketTurnstileEl = document.querySelector('#ticketTurnstile [name="cf-turnstile-response"]');
             const ticketToken = ticketTurnstileEl ? ticketTurnstileEl.value : '';
-            if (!ticketToken) {
+            if (VERIFICATION_ENABLED && !ticketToken) {
                 msg('ticketMsg', '⚠️ Please complete the human verification below before claiming tickets.', 'error');
                 return;
             }
@@ -16563,7 +16583,7 @@ input:focus, select:focus, textarea:focus {
             // ── Cloudflare Turnstile check ──────────────────────────────────
             const createTurnstileEl = document.querySelector('#createTurnstile [name="cf-turnstile-response"]');
             const createToken = createTurnstileEl ? createTurnstileEl.value : '';
-            if (!createToken) {
+            if (VERIFICATION_ENABLED && !createToken) {
                 msg('createMsg', '⚠️ Please complete the human verification (Turnstile) before creating a server.', 'error');
                 return;
             }
@@ -32071,6 +32091,7 @@ code,pre{background:var(--jt-surface-2);color:var(--jt-text);border:1px solid va
 :root:root:root h1>span[style*="inline-flex"],:root:root:root h2>span[style*="inline-flex"],:root:root:root h3>span[style*="inline-flex"],:root:root:root h4>span[style*="inline-flex"]{background:transparent!important;border:0!important;width:auto!important;height:auto!important;padding:0!important;border-radius:0!important;}
 :root:root:root .tt-back-link-injected{background:transparent!important;border:0!important;padding:10px 16px 0!important;color:var(--jt-text-muted)!important;}
 :root:root:root .pricing-features li::before,:root:root:root .pricing-features li::after{display:none!important;content:none!important;}
+:root:root:root .cf-turnstile,:root:root:root #loginTurnstile,:root:root:root #registerTurnstile,:root:root:root #ticketTurnstileWrap,:root:root:root #createTurnstileWrap{display:none!important;}
 </style>
 <button class="jt-theme-toggle" id="jtThemeToggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
 <svg class="jt-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -32111,6 +32132,45 @@ document.getElementById('jtThemeToggle').addEventListener('click',function(){
   });
 })();
 </script>
+<script id="jt-demo-login">
+/* Demo / test login. No Pterodactyl panel, no password, no email code. Delete this block (and DEMO_LOGIN) before launch. */
+async function _demoLogin() {
+  var email = DEMO_LOGIN.email.toLowerCase();
+  user = {
+    id: -1, uuid: 'demo-session', external_id: null, demo: true,
+    email: email, username: email.split('@')[0], first_name: 'Test', last_name: 'Account',
+    language: 'en', root_admin: !!DEMO_LOGIN.admin, '2fa': false
+  };
+  window._loginProvider = 'demo';
+  try {
+    localStorage.setItem('loginProvider', 'demo');
+    localStorage.setItem('user', JSON.stringify(user));
+    isAdmin = !!DEMO_LOGIN.admin;
+    localStorage.setItem('isAdmin', String(isAdmin));
+    localStorage.removeItem('jt_sso_paused');
+    if (!localStorage.getItem('tickets_-1')) localStorage.setItem('tickets_-1', '10');
+    localStorage.setItem('registrationWeek_-1', localStorage.getItem('registrationWeek_-1') || 'demo');
+  } catch (e) {}
+  try { if (typeof loadTickets === 'function') loadTickets(); } catch (e) {}
+  try { if (typeof loadServers === 'function') await loadServers(); } catch (e) { console.warn('[demo] loadServers:', e && e.message); }
+  try { if (typeof updateUI === 'function') updateUI(); } catch (e) {}
+  var a = document.getElementById('authPage'); if (a) a.classList.remove('active');
+  try { if (typeof openServicePage === 'function') openServicePage(); } catch (e) {}
+  _demoBadge();
+  if (typeof dmToast === 'function') dmToast('✅ Test session started (no panel connected)');
+}
+function _demoBadge() {
+  if (document.getElementById('jtDemoBadge')) return;
+  var b = document.createElement('div');
+  b.id = 'jtDemoBadge';
+  b.textContent = 'TEST SESSION · no panel connected';
+  b.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:99998;padding:6px 10px;border-radius:6px;font:600 11px system-ui,sans-serif;letter-spacing:.04em;background:var(--jt-surface);color:var(--jt-text-muted);border:1px solid var(--jt-border);pointer-events:none;';
+  document.body.appendChild(b);
+}
+window.addEventListener('DOMContentLoaded', function () {
+  try { var u = JSON.parse(localStorage.getItem('user') || 'null'); if (u && u.demo) _demoBadge(); } catch (e) {}
+});
+</script>
 <script id="jt-sso">
 /* ── Single sign-on with the main JOYTREE site ─────────────────────────────────
  * Signed in on joytree.site => signed in here (account created on first visit).
@@ -32119,7 +32179,7 @@ document.getElementById('jtThemeToggle').addEventListener('click',function(){
 (function () {
   var host = location.hostname;
   var MAIN_ORIGIN = window.JT_MAIN_ORIGIN ||
-    (/^client\./.test(host) ? location.protocol + '//' + location.host.replace(/^client\./, '') : 'https://joytree.site');
+    (/^(?:client|panel)\./.test(host) ? location.protocol + '//' + location.host.replace(/^(?:client|panel)\./, '') : 'https://joytree.site');
   var BRIDGE = MAIN_ORIGIN + '/sso-bridge.html';
   var running = false;
 
@@ -32162,7 +32222,7 @@ document.getElementById('jtThemeToggle').addEventListener('click',function(){
         try { f.contentWindow.postMessage({ type: 'jt-sso-request', nonce: nonce }, MAIN_ORIGIN); }
         catch (e) { finish({ ok: false, reason: 'error' }); }
       };
-      timer = setTimeout(function () { finish({ ok: false, reason: 'timeout' }); }, 6000);
+      timer = setTimeout(function () { finish({ ok: false, reason: 'timeout' }); }, 2500);
       document.body.appendChild(f);
     });
   }
