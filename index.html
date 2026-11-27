@@ -49,6 +49,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Treetrodactly - Enterprise Game Server Hosting</title>
+    <link rel="stylesheet" href="auth.css?v=1">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Chart.js for Enhanced Analytics -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -2397,19 +2398,6 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             .hero-logo-wrap img {
                 width: clamp(160px, 22vw, 260px) !important;
                 height: clamp(160px, 22vw, 260px) !important;
-            }
-        }
-        #authPageContent {
-            max-width: 600px;
-            width: 100%;
-            margin: 0 auto;
-            box-sizing: border-box;
-            padding: 0 1rem;
-        }
-        @media (max-width: 600px) {
-            #authPageContent {
-                padding: 0;
-                max-width: 100%;
             }
         }
         /* ─── Service Page ─── */
@@ -7898,31 +7886,18 @@ input:focus, select:focus, textarea:focus {
         </div>
     </div>
 
-    <!-- Auth/Profile Page - Dedicated Page -->
+    <!-- Auth page: sign in / register / verify code / profile. Styles live in auth.css; content is rendered by loadAuthPage() -->
     <div id="authPage" class="page">
-        <nav class="navbar">
-            <div class="nav-container">
-                <div class="logo" onclick="goBackToLanding()">
-                    <div class="logo-icon"><img src="" data-logo="treetrodactly" alt="Treetrodactly Logo" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;"></div>
-                </div>
-                <div class="nav-links">
-                    
-                </div>
-            </div>
-        </nav>
-
-        <div class="page-container">
-            
-            <div class="page-header">
-                <div class="page-icon" id="authPageIcon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-                <h1 class="page-title" id="authPageTitle">Account</h1>
-                <p class="page-description" id="authPageDesc">Login or register to manage your servers</p>
-            </div>
-
-            <div id="authPageContent" style="max-width: 600px; margin: 0 auto;">
-                <!-- Auth content will be injected here by loadAuthPage() -->
-            </div>
-        </div>
+        <main class="jt-auth">
+            <a class="jt-auth__brand" href="https://joytree.site" aria-label="Treetrodactly">
+                <span class="jt-auth__logo"><img src="" data-logo="treetrodactly" alt=""></span>
+                <span>
+                    <span class="jt-auth__name">Treetrodactly</span>
+                    <span class="jt-auth__tag">Game server hosting</span>
+                </span>
+            </a>
+            <div id="authPageContent" class="jt-auth__body"></div>
+        </main>
     </div>
 
     <!-- Allocations Page - Dedicated Page -->
@@ -12903,12 +12878,7 @@ input:focus, select:focus, textarea:focus {
             // Show loading on auth page if visible
             var authContent = document.getElementById('authContent');
             var wasOnAuth   = document.getElementById('authPage').classList.contains('active');
-            if (authContent) {
-                authContent.innerHTML = '<div style="text-align:center;padding:2rem;">'
-                    + '<div class="spinner" style="margin:0 auto 1rem;"></div>'
-                    + '<p style="color:var(--primary);font-family:monospace;">Connecting GitHub account…</p>'
-                    + '</div>';
-            }
+            if (authContent) _authLoading('Connecting your GitHub account…');
 
             try {
                 // Step 1: Exchange code for access token
@@ -13013,7 +12983,7 @@ input:focus, select:focus, textarea:focus {
                 console.error('GitHub login error:', err);
                 dmToast('❌ GitHub login failed: ' + err.message);
                 if (wasOnAuth && authContent) {
-                    authContent.innerHTML = '<div style="padding:1rem;background:var(--jt-surface-2);border:1px solid var(--jt-danger);border-radius:10px;color:#f87171;font-size:0.85rem;">❌ ' + err.message + '<br><br><button onclick="showLogin()" style="background:var(--jt-surface-2);border:1px solid var(--jt-border);color:var(--jt-link);padding:0.5rem 1rem;border-radius:8px;cursor:pointer;font-size:0.85rem;">← Try manual login</button></div>';
+                    _authError(err.message, '← Try manual login');
                 } else {
                     hideAllPages();
                     document.getElementById('authPage').classList.add('active');
@@ -13104,23 +13074,16 @@ input:focus, select:focus, textarea:focus {
         // revoke(). The only 100% reliable fix is to render our own button and
         // drive the flow via google.accounts.id.prompt() instead.
         function _googleBtnHTML() {
-            return '<button type="button" onclick="_googleSignInFallback()" '
-                + 'style="width:100%;padding:0.75rem 1rem;background:var(--jt-btn-bg);border:1.5px solid var(--jt-btn-border);'
-                + 'color:var(--jt-btn-fg);border-radius:24px;cursor:pointer;font-size:0.88rem;font-weight:600;'
-                + 'display:flex;align-items:center;justify-content:center;gap:0.65rem;'
-                + 'transition:background 0.2s,border-color 0.2s;letter-spacing:0.01em;" '
-                + 'onmouseover="this.style.background=\'#263244\';this.style.borderColor=\'rgba(66,133,244,0.85)\'" '
-                + 'onmouseout="this.style.background=\'#1f2937\';this.style.borderColor=\'rgba(66,133,244,0.5)\'">'
-                + '<svg width="18" height="18" viewBox="0 0 24 24" style="flex-shrink:0;">'
+            return '<button type="button" class="jt-auth-social__item" onclick="_googleSignInFallback()">'
+                + '<span class="jt-auth-social__mark"><svg viewBox="0 0 24 24" aria-hidden="true">'
                 + '<path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>'
                 + '<path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>'
                 + '<path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>'
                 + '<path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>'
-                + '</svg>'
-                + 'Continue with Google</button>';
+                + '</svg></span>'
+                + '<span class="jt-auth-social__label">Continue with Google</span></button>';
         }
 
-        // Render the Google button — always our own markup, never renderButton()
         function _renderGoogleBtn(containerId) {
             var el = document.getElementById(containerId);
             if (el) {
@@ -13217,11 +13180,7 @@ input:focus, select:focus, textarea:focus {
 
             // Show loading on auth page
             var authContent = document.getElementById('authContent');
-            if (authContent) {
-                authContent.innerHTML = '<div style="text-align:center;padding:2rem;">'
-                    + '<div class="spinner" style="margin:0 auto 1rem;"></div>'
-                    + '<p style="color:var(--primary);font-family:monospace;">Connecting Google account…</p></div>';
-            }
+            if (authContent) _authLoading('Connecting your Google account…');
 
             try {
                 // Search panels for existing user
@@ -13339,7 +13298,7 @@ input:focus, select:focus, textarea:focus {
             } catch(err) {
                 console.error('Google login error:', err);
                 dmToast('❌ Google login failed: '+err.message);
-                if(authContent) authContent.innerHTML = '<div style="padding:1rem;background:var(--jt-surface-2);border:1px solid var(--jt-danger);border-radius:10px;color:#f87171;font-size:0.85rem;">❌ '+err.message+'<br><br><button onclick="showLogin()" style="background:var(--jt-surface-2);border:1px solid var(--jt-border);color:var(--jt-link);padding:0.5rem 1rem;border-radius:8px;cursor:pointer;">← Try manual login</button></div>';
+                if(authContent) _authError(err.message, '← Try manual login');
             }
         }
 
@@ -13833,7 +13792,7 @@ input:focus, select:focus, textarea:focus {
                 if(dropAvWrap) _applyAvatar(dropAvWrap, 36);
 
                 // Apply avatar to accounts page big circle
-                _applyAvatar(document.getElementById('authPageBigAvatar'), 120);
+                _applyAvatar(document.getElementById('authPageBigAvatar'), 88);
 
                 // Show provider badge in dropdown
                 var provBadge = document.getElementById('dropdownProviderBadge');
@@ -15469,159 +15428,141 @@ input:focus, select:focus, textarea:focus {
             loadAuthPage();
         }
 
+        // ── Auth page rendering (markup only, all styling is in auth.css) ──
+        var _AUTH_SVG = {
+            mail:   '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+            user:   '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+            lock:   '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+            gift:   '<path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
+            chevron:'<polyline points="9 18 15 12 9 6"/>',
+            alert:  '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'
+        };
+        function _authGlyph(name, cls) {
+            return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + _AUTH_SVG[name] + '</svg>';
+        }
+        function _authField(label, id, type, glyph, extra) {
+            return '<div class="jt-auth-field">'
+                + '<label class="jt-auth-label" for="' + id + '">' + label + '</label>'
+                + '<div class="jt-auth-control">' + _authGlyph(glyph, 'jt-auth-control__glyph')
+                + '<input class="jt-auth-input" type="' + type + '" id="' + id + '" ' + (extra || '') + '></div></div>';
+        }
+        function _authSetLegend(text) {
+            var l = document.getElementById('jtAuthLegend');
+            if (l) l.textContent = text;
+        }
+        function _authLoading(text, sub) {
+            var c = document.getElementById('authContent');
+            if (!c) return;
+            c.innerHTML = '<div class="jt-auth-state"><div class="jt-auth-spinner"></div>'
+                + '<p>' + text + (sub ? '<strong>' + sub + '</strong>' : '') + '</p></div>';
+        }
+        function _authError(text, retryLabel) {
+            var c = document.getElementById('authContent');
+            if (!c) return;
+            c.innerHTML = '<div class="jt-auth-alert" role="alert">' + _authGlyph('alert')
+                + '<span>' + text + '</span></div>'
+                + '<button type="button" class="jt-auth-cta jt-auth-cta--secondary" onclick="showLogin()">'
+                + (retryLabel || 'Try again') + '</button>';
+        }
+        function _authSocialHTML(registerMode) {
+            var ghLabel = registerMode ? 'Sign up with GitHub' : 'Continue with GitHub';
+            var slot    = registerMode ? 'googleSignInBtnRegister' : 'googleSignInBtnLogin';
+            return '<div class="jt-auth-divider"><span>' + (registerMode ? 'or sign up with' : 'or continue with') + '</span></div>'
+                + '<div class="jt-auth-social">'
+                +   '<button type="button" id="jtSsoBtn" class="jt-auth-social__item jt-auth-social__item--brand" onclick="window.jtSso && jtSso.start()">'
+                +     '<span class="jt-auth-social__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-6"/><path d="M12 16c-4 0-6.5-2.6-6.5-5.7 0-1.2.4-2.3 1.1-3.1C6.8 4.4 9 2 12 2s5.2 2.4 5.4 5.2c.7.8 1.1 1.9 1.1 3.1 0 3.1-2.5 5.7-6.5 5.7z"/></svg></span>'
+                +     '<span class="jt-auth-social__label">Continue with JOYTREE</span></button>'
+                +   '<div id="' + slot + '" class="jt-auth-social__slot"></div>'
+                +   '<button type="button" class="jt-auth-social__item" onclick="_ghConnectOAuth()">'
+                +     '<span class="jt-auth-social__mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></span>'
+                +     '<span class="jt-auth-social__label">' + ghLabel + '</span></button>'
+                + '</div>'
+                + '<p class="jt-auth-hint jt-auth-hint--center">New here? Sign up on joytree.site and you will be signed in here automatically.</p>';
+        }
+
         function loadAuthPage() {
             const content = document.getElementById('authPageContent');
-            
+
             if (user) {
-                // Show profile
-                document.getElementById('authPageIcon').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
-                document.getElementById('authPageTitle').textContent = 'Profile';
-                document.getElementById('authPageDesc').textContent = 'Manage your account information';
-                
+                // Signed in: profile
                 content.innerHTML = `
-                    <div class="glass-card" style="text-align: center; padding: 3rem;">
-                        <div id="authPageBigAvatar" style="width:120px;height:120px;background:var(--primary);border-radius:50%;margin:0 auto 2rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:700;color:#fff;box-shadow:0 10px 40px rgba(16,185,129,0.3);overflow:hidden;">👤</div>
-                        <h3 style="font-family: 'Syne', sans-serif; font-size: 2rem; margin-bottom: 0.5rem; color: var(--primary);">${user.username}</h3>
-                        <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem;">${user.email}</p>
-                        
-                        <div class="glass-card" style="background: var(--jt-surface-2); border-color: var(--primary); margin-bottom: 2rem; text-align: left;">
-                            <div style="display: grid; gap: 1rem;">
-                                <div>
-                                    <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.25rem;">First Name</div>
-                                    <div style="color: var(--primary); font-weight: 600;">${user.first_name || 'N/A'}</div>
-                                </div>
-                                <div>
-                                    <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.25rem;">Last Name</div>
-                                    <div style="color: var(--primary); font-weight: 600;">${user.last_name || 'N/A'}</div>
-                                </div>
-                                <div>
-                                    <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.25rem;">User ID</div>
-                                    <div style="color: var(--primary); font-weight: 600;">${user.id}</div>
-                                </div>
-                            </div>
+                    <fieldset class="jt-auth-panel">
+                        <legend class="jt-auth-panel__legend" id="jtAuthLegend">Your profile</legend>
+                        <div class="jt-auth-profile">
+                            <div class="jt-auth-profile__avatar" id="authPageBigAvatar">${_authGlyph('user')}</div>
+                            <h2 class="jt-auth-profile__name">${user.username}</h2>
+                            <p class="jt-auth-profile__mail">${user.email}</p>
+                            <dl class="jt-auth-facts">
+                                <div class="jt-auth-facts__row"><dt>First name</dt><dd>${user.first_name || 'N/A'}</dd></div>
+                                <div class="jt-auth-facts__row"><dt>Last name</dt><dd>${user.last_name || 'N/A'}</dd></div>
+                                <div class="jt-auth-facts__row"><dt>User ID</dt><dd>${user.id}</dd></div>
+                            </dl>
+                            <button type="button" class="jt-auth-cta jt-auth-cta--secondary" onclick="logout(); loadAuthPage();">Log out</button>
                         </div>
-                        
-                        <button class="btn btn-secondary" style="width: 100%; font-size: 1.1rem; padding: 1rem 2rem;" onclick="logout(); loadAuthPage();">
-                            🚪 Logout
-                        </button>
-                    </div>
+                    </fieldset>
                 `;
             } else {
-                // Show login/register
-                document.getElementById('authPageIcon').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
-                document.getElementById('authPageTitle').textContent = 'Account';
-                document.getElementById('authPageDesc').textContent = 'Login or register to manage your servers';
-                
                 content.innerHTML = `
-                    <div class="glass-card">
-                        <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
-                            <button class="btn btn-primary" id="loginTabBtn" onclick="showLogin()" style="flex: 1;">Login</button>
-                            <button class="btn btn-secondary" id="registerTabBtn" onclick="showRegister()" style="flex: 1;">Register</button>
-                        </div>
+                    <fieldset class="jt-auth-panel" id="jtAuth">
+                        <legend class="jt-auth-panel__legend" id="jtAuthLegend">Sign in to your account</legend>
                         <div id="authContent"></div>
-                    </div>
+                    </fieldset>
                 `;
                 showLogin();
             }
         }
 
         function showLogin() {
-            document.getElementById('loginTabBtn').className = 'btn btn-primary';
-            document.getElementById('registerTabBtn').className = 'btn btn-secondary';
-            
+            _authSetLegend('Sign in to your account');
             document.getElementById('authContent').innerHTML = `
                 <form onsubmit="handleLogin(event)">
-                    <div class="form-group">
-                        <label>Email</label>
-                        <input type="email" id="loginEmail" required>
-                    </div>
-                    <div style="margin: 1rem 0; display:flex; justify-content:center;">
-                        <div class="cf-turnstile" id="loginTurnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-theme="dark"></div>
-                    </div>
-                    <div id="loginMsg"></div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">🔓 Login</button>
-                    <div style="display:flex;align-items:center;gap:0.6rem;margin:1rem 0 0.5rem;">
-                        <div style="flex:1;height:1px;background:var(--jt-surface-2);"></div>
-                        <span style="font-size:0.72rem;color:var(--jt-text-muted);">or continue with</span>
-                        <div style="flex:1;height:1px;background:var(--jt-surface-2);"></div>
-                    </div>
-                    <!-- Google Sign-In Button -->
-                    <div id="googleSignInBtnLogin" style="display:flex;justify-content:center;min-height:44px;"></div>
-                    <!-- GitHub button -->
-                    <button type="button" onclick="_ghConnectOAuth()" style="width:100%;margin-top:0.5rem;padding:0.75rem;background:var(--jt-btn-bg);border:1px solid var(--jt-btn-border);color:var(--jt-btn-fg);border-radius:10px;cursor:pointer;font-size:0.85rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:0.5rem;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        Continue with GitHub
-                    </button>
-
+                    <p class="jt-auth-lead">Enter your email and we will send you a 6-digit code to sign in.</p>
+                    ${_authField('Email', 'loginEmail', 'email', 'mail', 'required autocomplete="email" placeholder="you@example.com"')}
+                    <div class="jt-auth-turnstile"><div class="cf-turnstile" id="loginTurnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-theme="dark"></div></div>
+                    <div id="loginMsg" class="jt-auth-msg"></div>
+                    <button type="submit" class="jt-auth-cta jt-auth-cta--primary"><span>Login</span>${_authGlyph('chevron')}</button>
+                    <p class="jt-auth-switch">Don't have an account yet? <button type="button" class="jt-auth-link" onclick="showRegister()">Create an account</button></p>
+                    ${_authSocialHTML(false)}
                 </form>
             `;
             // Re-render Turnstile if the API has already loaded
             if (window.turnstile && document.getElementById('loginTurnstile')) {
                 window.turnstile.render('#loginTurnstile', { sitekey: TURNSTILE_SITEKEY, theme: 'dark' });
             }
-            // Render Google Sign-In button into the named container
             _renderGoogleBtn('googleSignInBtnLogin', 'signin_with');
         }
 
         function showRegister() {
-            document.getElementById('loginTabBtn').className = 'btn btn-secondary';
-            document.getElementById('registerTabBtn').className = 'btn btn-primary';
-            
+            _authSetLegend('Create your account');
             document.getElementById('authContent').innerHTML = `
                 <form onsubmit="handleRegister(event)">
-                    <div class="form-group">
-                        <label>Username</label>
-                        <input type="text" id="regUsername" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Email</label>
-                        <input type="email" id="regEmail" required>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>First Name</label>
-                            <input type="text" id="regFirst" required>
+                    ${_authField('Username', 'regUsername', 'text', 'user', 'required autocomplete="username"')}
+                    ${_authField('Email', 'regEmail', 'email', 'mail', 'required autocomplete="email" placeholder="you@example.com"')}
+                    <div class="jt-auth-row">
+                        <div class="jt-auth-field">
+                            <label class="jt-auth-label" for="regFirst">First name</label>
+                            <input class="jt-auth-input jt-auth-input--plain" type="text" id="regFirst" required autocomplete="given-name">
                         </div>
-                        <div class="form-group">
-                            <label>Last Name</label>
-                            <input type="text" id="regLast" required>
+                        <div class="jt-auth-field">
+                            <label class="jt-auth-label" for="regLast">Last name</label>
+                            <input class="jt-auth-input jt-auth-input--plain" type="text" id="regLast" required autocomplete="family-name">
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label>Password</label>
-                        <input type="password" id="regPass" required minlength="8">
+                    ${_authField('Password', 'regPass', 'password', 'lock', 'required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"')}
+                    <div class="jt-auth-field">
+                        <label class="jt-auth-label" for="regReferral">Referral code <span class="jt-auth-optional">(optional)</span></label>
+                        <div class="jt-auth-control">${_authGlyph('gift', 'jt-auth-control__glyph')}<input class="jt-auth-input" type="text" id="regReferral" placeholder="Enter a code to get bonus tickets"></div>
                     </div>
-                    <div class="form-group">
-                        <label>Referral Code (Optional)</label>
-                        <input type="text" id="regReferral" placeholder="Enter referral code to get bonus tickets">
-                        <small style="color: var(--text-secondary); font-size: 0.85rem; display: block; margin-top: 0.5rem;">
-                            💡 Have a referral code? Enter it to receive bonus tickets!
-                        </small>
-                    </div>
-                    <div id="regMsg"></div>
-                    <div style="margin: 1rem 0; display:flex; justify-content:center;">
-                        <div class="cf-turnstile" id="registerTurnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-theme="dark"></div>
-                    </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">✨ Create Account</button>
-                    <div style="display:flex;align-items:center;gap:0.6rem;margin:1rem 0 0.5rem;">
-                        <div style="flex:1;height:1px;background:var(--jt-surface-2);"></div>
-                        <span style="font-size:0.72rem;color:var(--jt-text-muted);">or sign up with</span>
-                        <div style="flex:1;height:1px;background:var(--jt-surface-2);"></div>
-                    </div>
-                    <!-- Google Sign-Up Button -->
-                    <div id="googleSignInBtnRegister" style="display:flex;justify-content:center;min-height:44px;"></div>
-                    <button type="button" onclick="_ghConnectOAuth()" style="width:100%;margin-top:0.5rem;padding:0.75rem;background:var(--jt-btn-bg);border:1px solid var(--jt-btn-border);color:var(--jt-btn-fg);border-radius:10px;cursor:pointer;font-size:0.85rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:0.5rem;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        Sign up with GitHub
-                    </button>
-
+                    <div id="regMsg" class="jt-auth-msg"></div>
+                    <div class="jt-auth-turnstile"><div class="cf-turnstile" id="registerTurnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-theme="dark"></div></div>
+                    <button type="submit" class="jt-auth-cta jt-auth-cta--primary"><span>Create account</span>${_authGlyph('chevron')}</button>
+                    <p class="jt-auth-switch">Already have an account? <button type="button" class="jt-auth-link" onclick="showLogin()">Sign in</button></p>
+                    ${_authSocialHTML(true)}
                 </form>
             `;
-            // Re-render Turnstile if the API has already loaded
             if (window.turnstile && document.getElementById('registerTurnstile')) {
                 window.turnstile.render('#registerTurnstile', { sitekey: TURNSTILE_SITEKEY, theme: 'dark' });
             }
-            // Render Google Sign-Up button into the named container
             _renderGoogleBtn('googleSignInBtnRegister', 'signup_with');
         }
 
@@ -15866,48 +15807,22 @@ input:focus, select:focus, textarea:focus {
             var authContent = document.getElementById('authContent');
             if (!authContent) return;
 
+            _authSetLegend('Verify your email');
             authContent.innerHTML = `
-            <div style="text-align:center;padding:0.5rem 0;">
-              <!-- Icon -->
-              <div style="width:64px;height:64px;background:var(--jt-surface-2);border:2px solid var(--jt-border);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:0;color:var(--jt-link);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-              <h2 style="font-family:'Syne',sans-serif,sans-serif;font-size:1.1rem;font-weight:700;color:var(--jt-text);margin:0 0 0.35rem;">Check your email</h2>
-              <p style="color:var(--jt-text-muted);font-size:0.8rem;margin:0 0 1.25rem;line-height:1.55;">
-                We sent a 6-digit code to<br>
-                <strong style="color:var(--jt-link);">${email}</strong>
+            <div class="jt-auth-otp">
+              <div class="jt-auth-otp__glyph">${_authGlyph('mail')}</div>
+              <h2 class="jt-auth-otp__title">Check your email</h2>
+              <p class="jt-auth-otp__text">We sent a 6-digit code to<br><strong>${email}</strong></p>
+              <div id="otpBoxes" class="jt-otp-boxes" onpaste="_otpPaste(event)">
+                ${[0,1,2,3,4,5].map(i => `<input id="otpD${i}" class="jt-otp-box" type="text" inputmode="numeric" maxlength="1" ${i === 0 ? 'autocomplete="one-time-code"' : ''} aria-label="Digit ${i + 1}" oninput="_otpInput(this,${i})" onkeydown="_otpKey(event,${i})">`).join('')}
+              </div>
+              <div id="otpMsg" class="jt-auth-otp__msg" role="status"></div>
+              <button type="button" id="otpVerifyBtn" class="jt-auth-cta jt-auth-cta--primary" onclick="_otpSubmit()">Verify code</button>
+              <p class="jt-auth-otp__resend">Didn't receive it?
+                <button type="button" id="otpResendBtn" class="jt-auth-link" onclick="_otpResend()">Resend code</button>
+                <span id="otpTimer"></span>
               </p>
-
-              <!-- OTP 6-box input -->
-              <div id="otpBoxes" style="display:flex;justify-content:center;gap:0.5rem;margin-bottom:1.1rem;" onpaste="_otpPaste(event)">
-                ${[0,1,2,3,4,5].map(i => `<input id="otpD${i}" type="text" inputmode="numeric" maxlength="1"
-                  style="width:42px;height:48px;text-align:center;font-size:1.3rem;font-weight:700;font-family:monospace;
-                  background:var(--jt-bg);border:2px solid var(--jt-border);border-radius:10px;color:var(--jt-link);outline:none;
-                  transition:border-color 0.15s;"
-                  oninput="_otpInput(this,${i})"
-                  onkeydown="_otpKey(event,${i})"
-                  onfocus="this.style.borderColor='rgba(16,185,129,0.6)'"
-                  onblur="this.style.borderColor='rgba(148,163,184,0.2)'">`).join('')}
-              </div>
-
-              <div id="otpMsg" style="min-height:1.2rem;margin-bottom:0.75rem;font-size:0.82rem;"></div>
-
-              <button onclick="_otpSubmit()" id="otpVerifyBtn"
-                style="width:100%;padding:0.8rem;background:var(--jt-btn-primary-bg);border:none;border-radius:11px;
-                color:#fff;font-size:0.92rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(16,185,129,0.3);
-                transition:opacity 0.15s;">
-                ✅ Verify Code
-              </button>
-
-              <div style="margin-top:1rem;font-size:0.76rem;color:var(--jt-text-muted);">
-                Didn't receive it?
-                <button id="otpResendBtn" onclick="_otpResend()" style="background:none;border:none;color:var(--jt-link);font-size:0.76rem;cursor:pointer;font-weight:600;padding:0;">
-                  Resend code
-                </button>
-                <span id="otpTimer" style="color:var(--jt-text-muted);"></span>
-              </div>
-
-              <button onclick="showLogin()" style="margin-top:0.75rem;background:none;border:none;color:var(--jt-text-muted);font-size:0.75rem;cursor:pointer;">
-                ← Use a different account
-              </button>
+              <button type="button" class="jt-auth-link jt-auth-link--muted jt-auth-otp__back" onclick="showLogin()">&larr; Use a different account</button>
             </div>`;
 
             // Auto-focus first box
@@ -16012,33 +15927,30 @@ input:focus, select:focus, textarea:focus {
                     _otpMsg('❌ ' + (data.error || 'Invalid code'), '#ef4444');
                     // Shake boxes
                     var boxes = document.getElementById('otpBoxes');
-                    if (boxes) { boxes.style.animation='none'; void boxes.offsetWidth; boxes.style.animation=''; }
-                    if (btn) { btn.disabled = false; btn.textContent = '✅ Verify Code'; }
+                    if (boxes) { boxes.classList.remove('is-shake'); void boxes.offsetWidth; boxes.classList.add('is-shake'); }
+                    if (btn) { btn.disabled = false; btn.textContent = 'Verify code'; }
                     // Clear inputs
                     [0,1,2,3,4,5].forEach(function(i){ var el=document.getElementById('otpD'+i); if(el) el.value=''; });
                     var f = document.getElementById('otpD0'); if(f) f.focus();
                 }
             } catch(e) {
                 _otpMsg('❌ Network error: ' + e.message, '#ef4444');
-                if (btn) { btn.disabled = false; btn.textContent = '✅ Verify Code'; }
+                if (btn) { btn.disabled = false; btn.textContent = 'Verify code'; }
             }
         }
 
         function _otpMsg(txt, color) {
             var el = document.getElementById('otpMsg');
-            if (el) { el.textContent = txt; el.style.color = color || '#64748b'; }
+            if (!el) return;
+            var kind = { '#10b981': 'ok', '#ef4444': 'err', '#f59e0b': 'warn' }[color] || 'info';
+            el.textContent = txt;
+            el.className = 'jt-auth-otp__msg is-' + kind;
         }
 
         // ── Send OTP and show screen (shared entry point) ─────────────────
         async function _sendOTPAndShow(email, name, userData, onVerified) {
             // Show a sending spinner first
-            var authContent = document.getElementById('authContent');
-            if (authContent) {
-                authContent.innerHTML = '<div style="text-align:center;padding:2rem;">'
-                  + '<div class="spinner" style="margin:0 auto 1rem;"></div>'
-                  + '<p style="color:var(--jt-link);font-family:monospace;font-size:0.85rem;">Sending verification code to<br><strong>'
-                  + email + '</strong>…</p></div>';
-            }
+            _authLoading('Sending verification code to', email);
             try {
                 var res = await fetch(PROXY_BASE + '/auth/send-otp', {
                     method: 'POST',
@@ -16051,11 +15963,7 @@ input:focus, select:focus, textarea:focus {
                 if (!sent) throw new Error(data.error || 'Failed to send code');
                 _showOTPScreen(email, name, onVerified);
             } catch(err) {
-                if (authContent) {
-                    authContent.innerHTML = '<div style="padding:1rem;background:var(--jt-surface-2);border:1px solid var(--jt-danger);border-radius:10px;color:#f87171;font-size:0.85rem;">'
-                      + '❌ Could not send verification email: ' + err.message
-                      + '<br><br><button onclick="showLogin()" style="background:var(--jt-surface-2);border:1px solid var(--jt-border);color:var(--jt-link);padding:0.5rem 1rem;border-radius:8px;cursor:pointer;">← Try again</button></div>';
-                }
+                _authError('Could not send verification email: ' + err.message, '← Try again');
             }
         }
 
@@ -30391,11 +30299,6 @@ function routeFile(dest, file, info){
     font-size: 0 !important;
 }
 
-/* 5. AUTH PAGE — back button spacing */
-#authPage .page-container > .back-btn-pro {
-    margin-bottom: 1.25rem !important;
-}
-
 /* 6. SWP ICON WRAP — ensure SVGs show properly */
 .swp-icon-wrap svg {
     display: block !important;
@@ -32049,7 +31952,6 @@ code,pre{background:var(--jt-surface-2);color:var(--jt-text);border:1px solid va
 :root .navbar,:root nav.navbar{background:var(--jt-deep)!important;border-bottom:1px solid var(--jt-border)!important;box-shadow:none!important;}
 :root .sidebar{background:var(--jt-deep)!important;border-color:var(--jt-border)!important;}
 :root .navbar .btn-secondary{color:var(--jt-text-muted)!important;}
-#googleSignInBtnLogin>div,#googleSignInBtnRegister>div{color-scheme:light;}
 :root[data-theme="light"] span[style*="#475569"]{color:var(--jt-text-muted)!important;}
 /* theme switch */
 .jt-theme-toggle{position:fixed;right:14px;bottom:14px;z-index:99999;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:8px;cursor:pointer;
@@ -32312,21 +32214,8 @@ window.addEventListener('DOMContentLoaded', function () {
     };
   }
 
-  function addButton() {
-    var box = document.querySelector('#authPage .page-container');
-    if (!box || document.getElementById('jtSsoBtn')) return;
-    var wrap = document.createElement('div');
-    wrap.style.cssText = 'margin:0 0 1.25rem;padding:1rem;border:1px solid var(--jt-border);border-radius:10px;background:var(--jt-surface);text-align:center;';
-    wrap.innerHTML = '<button type="button" id="jtSsoBtn" class="btn btn-primary" style="width:100%;padding:0.75rem;">Continue with JOYTREE</button>' +
-      '<div style="margin-top:.6rem;font-size:.8rem;color:var(--jt-text-muted);">Use your joytree.site account. New here? Sign up on joytree.site and you will be signed in here automatically.</div>';
-    var header = box.querySelector('.page-header');
-    if (header && header.nextSibling) box.insertBefore(wrap, header.nextSibling); else box.appendChild(wrap);
-    document.getElementById('jtSsoBtn').addEventListener('click', function () { store('jt_sso_paused', null); run(true); });
-  }
-
-  window.jtSso = { run: run };
+  window.jtSso = { run: run, start: function () { store('jt_sso_paused', null); run(true); } };
   window.addEventListener('DOMContentLoaded', function () {
-    addButton();
     if (load('jt_sso_paused') === '1') return;   // person signed out here on purpose
     run(false);
   });
