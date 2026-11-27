@@ -14,6 +14,9 @@
   background: var(--jt-bg);
 }
 
+/* Joytree site look: panels share the page background, bars/inputs use the
+   slightly raised #151b23 (dark) / #f6f8fa (light) surface, hairline borders,
+   6px corners. */
 /* ---------- page + brand ------------------------------------------------ */
 #authPage .jt-auth {
   box-sizing: border-box;
@@ -42,11 +45,11 @@
 #authPage .jt-auth__logo {
   flex: none;
   display: block;
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   overflow: hidden;
   border: 1px solid var(--jt-border);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--jt-surface);
 }
 
@@ -59,10 +62,10 @@
 
 #authPage .jt-auth__name {
   display: block;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: .04em;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: .02em;
   text-transform: uppercase;
   color: var(--jt-text);
 }
@@ -70,9 +73,9 @@
 #authPage .jt-auth__tag {
   display: block;
   margin-top: 5px;
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: .18em;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--jt-text-muted);
 }
@@ -90,18 +93,18 @@
   min-width: 0;
   max-width: 440px;
   margin: 0;
-  padding: 8px 28px 28px;
+  padding: 8px 32px 32px;
   border: 1px solid var(--jt-border);
-  border-radius: 12px;
-  background: var(--jt-surface);
+  border-radius: 6px;
+  background: var(--jt-bg);
   color: var(--jt-text);
 }
 
 #authPage .jt-auth-panel__legend {
   margin-left: -4px;
   padding: 0 10px;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 500;
   line-height: 1.2;
   color: var(--jt-link);
 }
@@ -111,15 +114,15 @@
 }
 
 #authPage .jt-auth-lead {
-  margin: 0 0 20px;
-  font-size: 14px;
+  margin: 0 0 22px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--jt-text-muted);
 }
 
 /* ---------- fields ------------------------------------------------------- */
 #authPage .jt-auth-field {
-  margin: 0 0 16px;
+  margin: 0 0 22px;
 }
 
 #authPage .jt-auth-label {
@@ -165,16 +168,16 @@
   box-sizing: border-box;
   display: block;
   width: 100%;
-  height: 46px;
+  height: 48px;
   margin: 0;
-  padding: 0 14px 0 42px;
+  padding: 0 14px 0 44px;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.2;
   color: var(--jt-text) !important;
-  background: var(--jt-bg) !important;
+  background: var(--jt-btn-hover-bg) !important;
   border: 1px solid var(--jt-border) !important;
-  border-radius: 8px !important;
+  border-radius: 6px !important;
   outline: 0;
   transition: border-color .12s ease;
   -webkit-appearance: none;
@@ -219,7 +222,7 @@
 }
 
 #authPage .jt-auth-hint--center {
-  margin-top: 14px;
+  margin-top: 20px;
   text-align: center;
 }
 
@@ -258,15 +261,21 @@
   width: 100%;
   height: 46px;
   margin: 0;
-  padding: 0 18px;
+  padding: 0 20px;
   font: inherit;
-  font-size: 15px !important;
-  font-weight: 600;
+  font-size: 16px !important;
+  font-weight: 500;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  border-radius: 8px !important;
+  border-radius: 6px !important;
   transition: background-color .12s ease, border-color .12s ease;
+}
+
+#authPage .jt-auth-cta--end {
+  width: auto;
+  min-width: 132px;
+  margin-left: auto;
 }
 
 #authPage .jt-auth-cta svg {
@@ -337,39 +346,19 @@
 }
 
 #authPage .jt-auth-switch {
-  margin: 20px 0 0;
-  padding-top: 18px;
+  margin: 26px 0 26px;
+  padding-top: 24px;
   border-top: 1px solid var(--jt-border-soft);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   text-align: center;
   color: var(--jt-text-muted);
 }
 
 /* ---------- divider + social buttons ------------------------------------- */
-#authPage .jt-auth-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 22px 0 16px;
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--jt-text-muted);
-}
-
-#authPage .jt-auth-divider::before,
-#authPage .jt-auth-divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--jt-border);
-}
-
 #authPage .jt-auth-social {
   display: grid;
-  gap: 10px;
+  gap: 18px;
 }
 
 #authPage .jt-auth-social__slot {
@@ -377,46 +366,57 @@
   min-width: 0;
 }
 
+/* icon cell (page colour) + solid label cell, like the reference sign-in */
 #authPage .jt-auth-social__item {
+  --s-bg: var(--jt-btn-hover-bg);
+  --s-fg: var(--jt-text);
   box-sizing: border-box;
   display: flex;
   align-items: stretch;
   width: 100%;
-  height: 48px;
+  height: 52px;
   margin: 0;
   padding: 0;
   overflow: hidden;
   font: inherit;
-  font-size: 14.5px !important;
-  font-weight: 600;
-  letter-spacing: 0;
+  font-size: 16px !important;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  color: var(--jt-btn-fg) !important;
-  background: var(--jt-btn-bg) !important;
-  border: 1px solid var(--jt-btn-border) !important;
-  border-radius: 8px !important;
+  color: var(--s-fg) !important;
+  background: var(--s-bg) !important;
+  border: 1px solid var(--s-bg) !important;
+  border-radius: 6px !important;
   transition: background-color .12s ease, border-color .12s ease;
 }
 
 #authPage .jt-auth-social__item:hover {
-  background: var(--jt-btn-hover-bg) !important;
-  border-color: var(--jt-btn-hover-border) !important;
+  background: color-mix(in srgb, var(--s-bg) 88%, #000) !important;
+  border-color: color-mix(in srgb, var(--s-bg) 88%, #000) !important;
 }
+
+#authPage .jt-auth-social__item--brand  { --s-bg: var(--jt-btn-primary-bg); --s-fg: var(--jt-btn-primary-fg); }
+#authPage .jt-auth-social__item--github { --s-bg: #3d444d; --s-fg: #ffffff; }
+#authPage .jt-auth-social__item--google { --s-bg: #4285f4; --s-fg: #ffffff; }
+:root[data-theme="light"] #authPage .jt-auth-social__item--github { --s-bg: #24292f; }
 
 #authPage .jt-auth-social__mark {
   flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  border-right: 1px solid var(--jt-border);
+  width: 56px;
+  color: var(--jt-text);
+  background: var(--jt-bg);
+  border: 1px solid var(--s-bg);
+  border-right: 0;
+  border-radius: 5px 0 0 5px;
 }
 
 #authPage .jt-auth-social__mark svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 
 #authPage .jt-auth-social__label {
@@ -424,18 +424,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 52px 0 12px;
+  padding: 0 12px;
   white-space: nowrap;
-}
-
-#authPage .jt-auth-social__item--brand .jt-auth-social__mark {
-  color: var(--jt-btn-primary-fg);
-  background: var(--jt-btn-primary-bg);
-  border-right-color: var(--jt-btn-primary-border);
-}
-
-#authPage .jt-auth-social__item--brand:hover .jt-auth-social__mark {
-  background: var(--jt-btn-primary-hover);
 }
 
 /* ---------- loading + error states --------------------------------------- */
@@ -732,10 +722,10 @@
     padding: 32px 16px 72px;
   }
   #authPage .jt-auth-panel {
-    padding: 6px 18px 22px;
+    padding: 6px 20px 24px;
   }
   #authPage .jt-auth__name {
-    font-size: 22px;
+    font-size: 26px;
   }
   #authPage .jt-auth-input,
   #authPage .jt-otp-box {
@@ -743,7 +733,7 @@
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 330px) {
   #authPage .jt-auth-row {
     grid-template-columns: 1fr;
   }

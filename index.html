@@ -49,7 +49,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Treetrodactly - Enterprise Game Server Hosting</title>
-    <link rel="stylesheet" href="auth.css?v=1">
+    <link rel="stylesheet" href="auth.css?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Chart.js for Enhanced Analytics -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -13074,7 +13074,7 @@ input:focus, select:focus, textarea:focus {
         // revoke(). The only 100% reliable fix is to render our own button and
         // drive the flow via google.accounts.id.prompt() instead.
         function _googleBtnHTML() {
-            return '<button type="button" class="jt-auth-social__item" onclick="_googleSignInFallback()">'
+            return '<button type="button" class="jt-auth-social__item jt-auth-social__item--google" onclick="_googleSignInFallback()">'
                 + '<span class="jt-auth-social__mark"><svg viewBox="0 0 24 24" aria-hidden="true">'
                 + '<path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>'
                 + '<path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>'
@@ -15441,10 +15441,8 @@ input:focus, select:focus, textarea:focus {
             return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + _AUTH_SVG[name] + '</svg>';
         }
         function _authField(label, id, type, glyph, extra) {
-            return '<div class="jt-auth-field">'
-                + '<label class="jt-auth-label" for="' + id + '">' + label + '</label>'
-                + '<div class="jt-auth-control">' + _authGlyph(glyph, 'jt-auth-control__glyph')
-                + '<input class="jt-auth-input" type="' + type + '" id="' + id + '" ' + (extra || '') + '></div></div>';
+            return '<div class="jt-auth-field"><div class="jt-auth-control">' + _authGlyph(glyph, 'jt-auth-control__glyph')
+                + '<input class="jt-auth-input" type="' + type + '" id="' + id + '" aria-label="' + label + '" placeholder="' + label + '" ' + (extra || '') + '></div></div>';
         }
         function _authSetLegend(text) {
             var l = document.getElementById('jtAuthLegend');
@@ -15467,15 +15465,14 @@ input:focus, select:focus, textarea:focus {
         function _authSocialHTML(registerMode) {
             var ghLabel = registerMode ? 'Sign up with GitHub' : 'Continue with GitHub';
             var slot    = registerMode ? 'googleSignInBtnRegister' : 'googleSignInBtnLogin';
-            return '<div class="jt-auth-divider"><span>' + (registerMode ? 'or sign up with' : 'or continue with') + '</span></div>'
-                + '<div class="jt-auth-social">'
+            return '<div class="jt-auth-social">'
                 +   '<button type="button" id="jtSsoBtn" class="jt-auth-social__item jt-auth-social__item--brand" onclick="window.jtSso && jtSso.start()">'
                 +     '<span class="jt-auth-social__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-6"/><path d="M12 16c-4 0-6.5-2.6-6.5-5.7 0-1.2.4-2.3 1.1-3.1C6.8 4.4 9 2 12 2s5.2 2.4 5.4 5.2c.7.8 1.1 1.9 1.1 3.1 0 3.1-2.5 5.7-6.5 5.7z"/></svg></span>'
                 +     '<span class="jt-auth-social__label">Continue with JOYTREE</span></button>'
-                +   '<div id="' + slot + '" class="jt-auth-social__slot"></div>'
-                +   '<button type="button" class="jt-auth-social__item" onclick="_ghConnectOAuth()">'
+                +   '<button type="button" class="jt-auth-social__item jt-auth-social__item--github" onclick="_ghConnectOAuth()">'
                 +     '<span class="jt-auth-social__mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></span>'
                 +     '<span class="jt-auth-social__label">' + ghLabel + '</span></button>'
+                +   '<div id="' + slot + '" class="jt-auth-social__slot"></div>'
                 + '</div>'
                 + '<p class="jt-auth-hint jt-auth-hint--center">New here? Sign up on joytree.site and you will be signed in here automatically.</p>';
         }
@@ -15516,16 +15513,15 @@ input:focus, select:focus, textarea:focus {
             _authSetLegend('Sign in to your account');
             document.getElementById('authContent').innerHTML = `
                 <form onsubmit="handleLogin(event)">
-                    <p class="jt-auth-lead">Enter your email and we will send you a 6-digit code to sign in.</p>
-                    ${_authField('Email', 'loginEmail', 'email', 'mail', 'required autocomplete="email" placeholder="you@example.com"')}
+                    <p class="jt-auth-lead">Please enter your email to log in. We will send you a 6-digit code.</p>
+                    ${_authField('Email', 'loginEmail', 'email', 'mail', 'required autocomplete="email"')}
                     <div class="jt-auth-turnstile"><div class="cf-turnstile" id="loginTurnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-theme="dark"></div></div>
                     <div id="loginMsg" class="jt-auth-msg"></div>
-                    <button type="submit" class="jt-auth-cta jt-auth-cta--primary"><span>Login</span>${_authGlyph('chevron')}</button>
+                    <button type="submit" class="jt-auth-cta jt-auth-cta--primary jt-auth-cta--end"><span>Login</span>${_authGlyph('chevron')}</button>
                     <p class="jt-auth-switch">Don't have an account yet? <button type="button" class="jt-auth-link" onclick="showRegister()">Create an account</button></p>
                     ${_authSocialHTML(false)}
                 </form>
             `;
-            // Re-render Turnstile if the API has already loaded
             if (window.turnstile && document.getElementById('loginTurnstile')) {
                 window.turnstile.render('#loginTurnstile', { sitekey: TURNSTILE_SITEKEY, theme: 'dark' });
             }
@@ -15536,26 +15532,18 @@ input:focus, select:focus, textarea:focus {
             _authSetLegend('Create your account');
             document.getElementById('authContent').innerHTML = `
                 <form onsubmit="handleRegister(event)">
+                    <p class="jt-auth-lead">Create your account to manage your servers.</p>
                     ${_authField('Username', 'regUsername', 'text', 'user', 'required autocomplete="username"')}
-                    ${_authField('Email', 'regEmail', 'email', 'mail', 'required autocomplete="email" placeholder="you@example.com"')}
+                    ${_authField('Email', 'regEmail', 'email', 'mail', 'required autocomplete="email"')}
                     <div class="jt-auth-row">
-                        <div class="jt-auth-field">
-                            <label class="jt-auth-label" for="regFirst">First name</label>
-                            <input class="jt-auth-input jt-auth-input--plain" type="text" id="regFirst" required autocomplete="given-name">
-                        </div>
-                        <div class="jt-auth-field">
-                            <label class="jt-auth-label" for="regLast">Last name</label>
-                            <input class="jt-auth-input jt-auth-input--plain" type="text" id="regLast" required autocomplete="family-name">
-                        </div>
+                        <div class="jt-auth-field"><input class="jt-auth-input jt-auth-input--plain" type="text" id="regFirst" required autocomplete="given-name" aria-label="First name" placeholder="First name"></div>
+                        <div class="jt-auth-field"><input class="jt-auth-input jt-auth-input--plain" type="text" id="regLast" required autocomplete="family-name" aria-label="Last name" placeholder="Last name"></div>
                     </div>
-                    ${_authField('Password', 'regPass', 'password', 'lock', 'required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"')}
-                    <div class="jt-auth-field">
-                        <label class="jt-auth-label" for="regReferral">Referral code <span class="jt-auth-optional">(optional)</span></label>
-                        <div class="jt-auth-control">${_authGlyph('gift', 'jt-auth-control__glyph')}<input class="jt-auth-input" type="text" id="regReferral" placeholder="Enter a code to get bonus tickets"></div>
-                    </div>
+                    ${_authField('Password (8+ characters)', 'regPass', 'password', 'lock', 'required minlength="8" autocomplete="new-password"')}
+                    ${_authField('Referral code (optional)', 'regReferral', 'text', 'gift', '')}
                     <div id="regMsg" class="jt-auth-msg"></div>
                     <div class="jt-auth-turnstile"><div class="cf-turnstile" id="registerTurnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-theme="dark"></div></div>
-                    <button type="submit" class="jt-auth-cta jt-auth-cta--primary"><span>Create account</span>${_authGlyph('chevron')}</button>
+                    <button type="submit" class="jt-auth-cta jt-auth-cta--primary jt-auth-cta--end"><span>Create account</span>${_authGlyph('chevron')}</button>
                     <p class="jt-auth-switch">Already have an account? <button type="button" class="jt-auth-link" onclick="showLogin()">Sign in</button></p>
                     ${_authSocialHTML(true)}
                 </form>
