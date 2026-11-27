@@ -1,4 +1,4 @@
-/* auth-footer.css v3 - Joytree site footer on the client-side auth page (same green cloth in light + dark) */
+/* auth-footer.css v4 - Joytree site footer on the client-side auth page (same green cloth in light + dark) */
 #authPage .sf{position:relative;overflow:hidden;isolation:isolate;margin-top:0;padding:44px 22px 196px;background:#05452f;color:rgba(255,255,255,.86);font-family:var(--font-body,'DM Sans',system-ui,sans-serif);text-align:left}
 #authPage .sf::before{content:"";position:absolute;inset:0;z-index:-2;opacity:.5;pointer-events:none;background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px) 0 0/22px 22px}
 #authPage .sf-art{position:absolute;left:0;right:0;bottom:0;width:100%;height:190px;z-index:-1;pointer-events:none;color:rgba(255,255,255,.3)}
