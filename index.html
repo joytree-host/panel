@@ -143,7 +143,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             white-space: nowrap;
         }
         .deploy-card__badge--green { background: var(--primary); color: #fff; }
-        .deploy-card__badge--purple { background: linear-gradient(135deg,#7c3aed,#6d28d9); color: #fff; }
+        .deploy-card__badge--purple { background: #7c3aed; color: #fff; }
         .deploy-card__icon {
             width: 52px; height: 52px;
             border-radius: 14px;
@@ -196,7 +196,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             font-weight: 600; font-size: 0.92rem;
         }
         .deploy-card__cta--green {
-            background: linear-gradient(135deg,rgba(16,185,129,0.14),rgba(5,150,105,0.14));
+            background: rgba(16,185,129,0.14);
             border: 1px solid rgba(16,185,129,0.38);
             color: #10b981;
         }
@@ -219,7 +219,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
 
         /* ── Yellow accent enhancements ─────────────────────────────────── */
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+            background: var(--primary) !important;
             border: 1px solid rgba(245,158,11,0.2) !important;
             box-shadow: 0 2px 10px rgba(16,185,129,0.2), 0 0 0 0 rgba(245,158,11,0) !important;
             transition: all 0.25s ease !important;
@@ -228,7 +228,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             box-shadow: 0 4px 16px rgba(16,185,129,0.3), 0 0 12px rgba(245,158,11,0.12) !important;
         }
         .page-title {
-            background: linear-gradient(135deg, var(--text-primary) 40%, var(--accent-yellow) 100%);
+            background: var(--text-primary);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -264,7 +264,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             color: #fca5a5 !important;
         }
         .btn-danger, .btn-red {
-            background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+            background: #ef4444 !important;
             color: #fff !important;
             border: none !important;
             box-shadow: 0 2px 10px rgba(239,68,68,0.25) !important;
@@ -283,7 +283,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             content: '';
             display: block;
             height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--accent-yellow), #ef4444, var(--primary));
+            background: var(--primary);
             background-size: 300% 100%;
             border-radius: 0 0 3px 3px;
             margin-bottom: 0;
@@ -310,7 +310,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             padding: 5rem 2rem;
             position: relative;
             z-index: 1;
-            background: linear-gradient(180deg, transparent 0%, rgba(16,185,129,0.03) 50%, transparent 100%);
+            background: transparent;
         }
         .server-sim-wrap { max-width: 960px; margin: 0 auto; }
         .server-sim-label {
@@ -390,7 +390,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         .t-white{color:var(--text-primary);} .t-dim{color:rgba(148,163,184,0.5);}
         .sim-progress-wrap{background:rgba(var(--jt-surface-rgb),0.6);border-radius:8px;height:6px;overflow:hidden;margin:0.5rem 0;}
         .sim-progress-bar{
-            height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-light));
+            height:100%;background:var(--primary);
             border-radius:8px;width:0%;transition:width 0.4s ease;
         }
         .sim-success{text-align:center;padding:1.5rem 1rem;}
@@ -403,7 +403,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             border-radius:20px;padding:0.3rem 0.85rem;font-size:0.8rem;font-weight:600;
         }
         .sim-btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.8rem 1.6rem;border-radius:10px;font-weight:600;font-size:0.9rem;cursor:pointer;border:none;transition:all 0.2s;}
-        .sim-btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 4px 14px rgba(16,185,129,0.25);}
+        .sim-btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,0.25);}
         .sim-btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,185,129,0.35);}
         .sim-btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
         .sim-btn-ghost{background:transparent;color:var(--text-secondary);border:1px solid rgba(148,163,184,0.2);}
@@ -552,9 +552,9 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             z-index: 0;
             opacity: 0.03;
             pointer-events: none;
-            background-image: 
-                linear-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(16, 185, 129, 0.1) 1px, transparent 1px);
+            background-color: 
+                rgba(16, 185, 129, 0.1),
+                rgba(16, 185, 129, 0.1);
             background-size: 50px 50px;
         }
 
@@ -566,9 +566,9 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             height: 100%;
             z-index: 0;
             pointer-events: none;
-            background: radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 80%, rgba(5, 150, 105, 0.06) 0%, transparent 50%),
-                        radial-gradient(circle at 50% 10%, rgba(251, 191, 36, 0.05) 0%, transparent 40%);
+            background: rgba(16, 185, 129, 0.08),
+                        rgba(5, 150, 105, 0.06),
+                        rgba(251, 191, 36, 0.05);
         }
 
         /* Navigation */
@@ -663,7 +663,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            background: var(--primary);
             color: white;
             box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
         }
@@ -749,7 +749,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         .wind-line {
             position: absolute;
             height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(16,185,129,0.7), rgba(52,211,153,0.9), rgba(16,185,129,0.7), transparent);
+            background: transparent;
             animation: windBlow 8s linear infinite;
             opacity: 0;
             box-shadow: 0 0 8px rgba(16,185,129,0.5);
@@ -776,7 +776,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         .floating-orb {
             position: absolute;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(16,185,129,0.55) 0%, rgba(16,185,129,0.2) 40%, rgba(16,185,129,0.04) 70%);
+            background: rgba(16,185,129,0.55);
             filter: blur(18px);
             animation: floatOrb 20s ease-in-out infinite, pulseGreen 4s ease-in-out infinite;
         }
@@ -784,7 +784,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         .floating-orb-yellow {
             position: absolute;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(251,191,36,0.5), rgba(251,191,36,0.06));
+            background: rgba(251,191,36,0.5);
             filter: blur(20px);
             animation: floatOrb 20s ease-in-out infinite, pulseYellow 4s ease-in-out infinite;
         }
@@ -867,12 +867,12 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             width: 100%;
             height: 100%;
             background: 
-                radial-gradient(circle at 50% 0%, var(--primary) 8%, transparent 8%),
-                radial-gradient(circle at 86.6% 25%, var(--primary) 8%, transparent 8%),
-                radial-gradient(circle at 86.6% 75%, var(--primary) 8%, transparent 8%),
-                radial-gradient(circle at 50% 100%, var(--primary) 8%, transparent 8%),
-                radial-gradient(circle at 13.4% 75%, var(--primary) 8%, transparent 8%),
-                radial-gradient(circle at 13.4% 25%, var(--primary) 8%, transparent 8%);
+                var(--primary),
+                var(--primary),
+                var(--primary),
+                var(--primary),
+                var(--primary),
+                var(--primary);
             border-radius: 50%;
             animation: inherit;
         }
@@ -882,7 +882,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             position: absolute;
             width: 50%;
             height: 50%;
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            background: var(--primary-dark);
             border-radius: 50%;
             box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
         }
@@ -890,7 +890,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         .gear-large {
             width: 80px;
             height: 80px;
-            background: linear-gradient(135deg, var(--primary) 30%, var(--primary-dark));
+            background: var(--primary);
             box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2),
                         inset 0 0 15px rgba(0, 0, 0, 0.2);
             animation: rotate-gear 3s linear infinite;
@@ -901,7 +901,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         .gear-medium {
             width: 60px;
             height: 60px;
-            background: linear-gradient(135deg, #34d399, var(--primary));
+            background: #34d399;
             box-shadow: 0 3px 12px rgba(16, 185, 129, 0.15),
                         inset 0 0 12px rgba(0, 0, 0, 0.2);
             animation: rotate-gear-reverse 2.5s linear infinite;
@@ -913,7 +913,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         .gear-small {
             width: 45px;
             height: 45px;
-            background: linear-gradient(135deg, var(--primary-light), #34d399);
+            background: var(--primary-light);
             box-shadow: 0 2px 8px rgba(16, 185, 129, 0.12),
                         inset 0 0 8px rgba(0, 0, 0, 0.2);
             animation: rotate-gear 2s linear infinite;
@@ -1017,12 +1017,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             position: absolute;
             width: 200%;
             height: 200px;
-            background: linear-gradient(90deg, 
-                transparent 0%, 
-                rgba(16, 185, 129, 0.1) 25%, 
-                rgba(16, 185, 129, 0.2) 50%, 
-                rgba(16, 185, 129, 0.1) 75%, 
-                transparent 100%);
+            background: transparent;
             animation: flowWave 15s linear infinite;
             opacity: 0.3;
         }
@@ -1214,7 +1209,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         .feature-icon {
             width: 60px;
             height: 60px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            background: var(--primary);
             border-radius: 15px;
             display: flex;
             align-items: center;
@@ -1228,7 +1223,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         .feature-icon {
             width: 56px;
             height: 56px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            background: var(--primary);
             border-radius: 12px;
             display: flex;
             align-items: center;
@@ -1239,7 +1234,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         }
         
         .glass-card:nth-child(3n+2) .feature-icon {
-            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-yellow-dark));
+            background: var(--accent-yellow);
             box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
         }
 
@@ -1418,7 +1413,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         .user-avatar {
             width: 32px;
             height: 32px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            background: var(--primary);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -1464,7 +1459,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         }
         
         .dash-card:nth-child(even) .dash-card-value {
-            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-yellow-dark));
+            background: var(--accent-yellow);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -1838,7 +1833,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            background: var(--primary);
             border: 1px solid rgba(16, 185, 129, 0.3);
             display: flex;
             align-items: center;
@@ -1856,7 +1851,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             width: 52px;
             height: 52px;
             border-radius: 12px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            background: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1868,7 +1863,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         }
         
         .glass-card:nth-child(even) .egg-icon {
-            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-yellow-dark));
+            background: var(--accent-yellow);
         }
 
         /* Back button inside modals */
@@ -1895,7 +1890,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             width: 52px;
             height: 52px;
             border-radius: 12px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            background: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -2675,7 +2670,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
         .loading-logo {
             width: 80px;
             height: 80px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            background: var(--primary);
             border-radius: 16px;
             display: flex;
             align-items: center;
@@ -2697,8 +2692,8 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
             inset: -4px;
             border-radius: 18px;
             padding: 2px;
-            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-yellow-dark));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            background: var(--accent-yellow);
+            -webkit-mask: #fff 0 0 content-box, #fff 0 0;
             -webkit-mask-composite: xor;
             mask-composite: exclude;
             opacity: 0.3;
@@ -2746,11 +2741,11 @@ resource-card-new:hover {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    background: var(--primary);
 }
 
 .resource-card-new:nth-child(even)::before {
-    background: linear-gradient(90deg, var(--accent-yellow), var(--accent-yellow-dark));
+    background: var(--accent-yellow);
 }
 
 .resource-header-new {
@@ -2772,7 +2767,7 @@ resource-card-new:hover {
 }
 
 .resource-card-new:nth-child(even) .resource-value-new {
-    background: linear-gradient(135deg, var(--accent-yellow), var(--accent-yellow-dark));
+    background: var(--accent-yellow);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -2795,13 +2790,13 @@ resource-card-new:hover {
 
 .resource-bar-fill-new {
     height: 100%;
-    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    background: var(--primary);
     border-radius: 10px;
     transition: width 0.5s ease;
 }
 
 .resource-card-new:nth-child(even) .resource-bar-fill-new {
-    background: linear-gradient(90deg, var(--accent-yellow), var(--accent-yellow-light));
+    background: var(--accent-yellow);
 }
 
 /* Live Activity Feed */
@@ -3175,7 +3170,7 @@ resource-card-new:hover {
 
 .metric-bar-value-new {
     height: 100%;
-    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    background: var(--primary);
     transition: width 0.5s ease;
     display: flex;
     align-items: center;
@@ -3218,7 +3213,7 @@ resource-card-new:hover {
 
 /* Loading Skeleton */
 .skeleton-new {
-    background: linear-gradient(90deg, rgba(var(--jt-surface-rgb),0.5) 25%, rgba(16, 185, 129, 0.1) 50%, rgba(var(--jt-surface-rgb),0.5) 75%);
+    background: rgba(var(--jt-surface-rgb),0.5);
     background-size: 200% 100%;
     animation: loadingSkeleton 1.5s infinite;
     border-radius: 8px;
@@ -3405,7 +3400,7 @@ resource-card-new:hover {
 .onboarding-ticker {
     width: 100%;
     overflow: hidden;
-    background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.05), rgba(16, 185, 129, 0.1));
+    background: rgba(16, 185, 129, 0.1);
     padding: 1.5rem 0;
     position: relative;
     z-index: 1;
@@ -3612,7 +3607,7 @@ resource-card-new:hover {
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    background: var(--primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3676,7 +3671,7 @@ resource-card-new:hover {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.1), transparent);
+    background: transparent;
     transition: left 0.6s;
 }
 
@@ -3761,7 +3756,7 @@ resource-card-new:hover {
 
 /* Newsletter Signup */
 .newsletter-section {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.05));
+    background: rgba(16, 185, 129, 0.1);
     padding: 4rem 2rem;
     text-align: center;
     box-sizing: border-box;
@@ -3799,7 +3794,7 @@ resource-card-new:hover {
 
 .newsletter-button {
     padding: 1rem 2.5rem;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    background: var(--primary);
     border: none;
     border-radius: 10px;
     color: white;
@@ -4015,7 +4010,7 @@ resource-card-new:hover {
 
 .live-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    background: var(--primary);
     border-radius: 10px;
     transition: width 1s ease-out;
     position: relative;
@@ -4029,7 +4024,7 @@ resource-card-new:hover {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(90deg, transparent, rgba(var(--jt-fg-rgb),0.3), transparent);
+    background: transparent;
     animation: shimmer 2s infinite;
 }
 
@@ -4299,7 +4294,7 @@ resource-card-new:hover {
 
 .enhanced-resource-bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    background: var(--primary);
     border-radius: 10px;
     transition: width 0.5s ease-out;
 }
@@ -4312,7 +4307,7 @@ resource-card-new:hover {
 
 .enhanced-action-btn {
     padding: 0.6rem 1.2rem;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    background: var(--primary);
     border: none;
     border-radius: 8px;
     color: white;
@@ -4605,7 +4600,7 @@ resource-card-new:hover {
 
 /* ── Page-container top bar: single-color, no animation ─ */
 .page-container::before {
-  background: linear-gradient(90deg, var(--primary), var(--primary-dark)) !important;
+  background: var(--primary) !important;
   background-size: 100% 100% !important;
   animation: none !important;
   opacity: 0.9;
@@ -4991,7 +4986,7 @@ h1, h2, h3, .page-title, .server-name, .modal-title,
 
 /* ── Hero gradients: refined, not AI-rainbow ────── */
 #heroLine1 {
-  background: linear-gradient(135deg, var(--jt-text) 0%, #10b981 100%) !important;
+  background: var(--jt-text) !important;
   background-size: 100% 100% !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
@@ -4999,7 +4994,7 @@ h1, h2, h3, .page-title, .server-name, .modal-title,
   animation: none !important;
 }
 #heroTyped {
-  background: linear-gradient(135deg, #10b981 0%, #34d399 100%) !important;
+  background: #10b981 !important;
   background-size: 100% 100% !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
@@ -5008,7 +5003,7 @@ h1, h2, h3, .page-title, .server-name, .modal-title,
 }
 /* Welcome cycling line: single refined gradient */
 #welcomeTyped {
-  background: linear-gradient(135deg, var(--jt-text-muted) 0%, var(--jt-text) 100%) !important;
+  background: var(--jt-text-muted) !important;
   background-size: 100% 100% !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
@@ -5275,7 +5270,7 @@ h1, h2, h3, .page-title, .server-name, .modal-title,
 
 /* ── Page-container top bar: solid, no animation ─── */
 .page-container::before {
-  background: linear-gradient(90deg, #10b981, #059669) !important;
+  background: #10b981 !important;
   animation: none !important;
   height: 2px !important;
   opacity: 0.8 !important;
@@ -5645,7 +5640,7 @@ body {
 
 /* ── KILL THE RAINBOW TOP BORDER STRIPE ──────────────── */
 .page-container::before {
-    background: linear-gradient(90deg, var(--primary), rgba(16,185,129,0.3)) !important;
+    background: var(--primary) !important;
     background-size: 100% !important;
     animation: none !important;
     height: 2px !important;
@@ -5818,7 +5813,7 @@ body {
 
 /* ── PROGRESS BARS — CLEAN ────────────────────────────── */
 .live-progress-fill {
-    background: linear-gradient(90deg, var(--primary-dark), var(--primary)) !important;
+    background: var(--primary-dark) !important;
 }
 .live-progress-fill::after {
     display: none !important; /* kill shimmer */
@@ -5944,8 +5939,8 @@ body {
 /* ── CLEAN GRADIENT BG — NOT BLOB-BASED ───────────────── */
 .gradient-bg {
     background:
-        radial-gradient(ellipse 60% 40% at 10% 60%, rgba(16,185,129,0.05) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 50% at 90% 20%, rgba(16,185,129,0.03) 0%, transparent 70%) !important;
+        rgba(16,185,129,0.05),
+        rgba(16,185,129,0.03) !important;
 }
 
 /* ── REMOVE LOOPING GRADIENT ON NAVBAR BOTTOM ─────────── */
@@ -6347,7 +6342,7 @@ input:focus, select:focus, textarea:focus {
     align-items: center !important;
     justify-content: center !important;
     gap: 0.5rem !important;
-    background: linear-gradient(135deg, #10b981, #059669) !important;
+    background: #10b981 !important;
     border: none !important;
     border-radius: 12px !important;
     font-weight: 600 !important;
@@ -6396,7 +6391,7 @@ input:focus, select:focus, textarea:focus {
     position: absolute;
     width: 900px; height: 900px;
     left: -300px; top: -200px;
-    background: radial-gradient(circle, rgba(16,185,129,0.22) 0%, rgba(16,185,129,0.08) 40%, transparent 70%);
+    background: rgba(16,185,129,0.22);
     border-radius: 50%;
     animation: glowDrift1 18s ease-in-out infinite;
     filter: blur(2px);
@@ -6406,7 +6401,7 @@ input:focus, select:focus, textarea:focus {
     position: absolute;
     width: 750px; height: 750px;
     right: -250px; top: 30%;
-    background: radial-gradient(circle, rgba(16,185,129,0.18) 0%, rgba(52,211,153,0.06) 45%, transparent 70%);
+    background: rgba(16,185,129,0.18);
     border-radius: 50%;
     animation: glowDrift2 22s ease-in-out infinite;
     filter: blur(3px);
@@ -6417,7 +6412,7 @@ input:focus, select:focus, textarea:focus {
     width: 1100px; height: 400px;
     left: 50%; bottom: 10%;
     transform: translateX(-50%);
-    background: radial-gradient(ellipse, rgba(16,185,129,0.14) 0%, transparent 65%);
+    background: rgba(16,185,129,0.14);
     border-radius: 50%;
     animation: glowPulse3 10s ease-in-out infinite;
     filter: blur(4px);
@@ -6428,7 +6423,7 @@ input:focus, select:focus, textarea:focus {
     width: 3px; height: 70vh;
     left: 50%; top: 0;
     transform: translateX(-50%);
-    background: linear-gradient(180deg, rgba(16,185,129,0.55) 0%, rgba(16,185,129,0.18) 50%, transparent 100%);
+    background: rgba(16,185,129,0.55);
     filter: blur(18px);
     animation: beamPulse 6s ease-in-out infinite;
 }
@@ -6437,7 +6432,7 @@ input:focus, select:focus, textarea:focus {
     position: absolute;
     width: 2px; height: 50vh;
     left: 20%; top: 5%;
-    background: linear-gradient(180deg, rgba(52,211,153,0.45) 0%, transparent 100%);
+    background: rgba(52,211,153,0.45);
     filter: blur(14px);
     animation: beamPulse 8s ease-in-out infinite 1.5s;
 }
@@ -6446,7 +6441,7 @@ input:focus, select:focus, textarea:focus {
     position: absolute;
     width: 2px; height: 60vh;
     right: 18%; top: 8%;
-    background: linear-gradient(180deg, rgba(16,185,129,0.4) 0%, transparent 100%);
+    background: rgba(16,185,129,0.4);
     filter: blur(14px);
     animation: beamPulse 7s ease-in-out infinite 3s;
 }
@@ -6459,21 +6454,21 @@ input:focus, select:focus, textarea:focus {
 .glow-orb-1 {
     width: 12px; height: 12px;
     left: 15%; top: 25%;
-    background: radial-gradient(circle, #34d399, #10b981);
+    background: #34d399;
     box-shadow: 0 0 30px 12px rgba(52,211,153,0.5), 0 0 60px 24px rgba(16,185,129,0.25);
     animation-duration: 14s; animation-delay: 0s;
 }
 .glow-orb-2 {
     width: 8px; height: 8px;
     left: 75%; top: 15%;
-    background: radial-gradient(circle, #6ee7b7, #10b981);
+    background: #6ee7b7;
     box-shadow: 0 0 24px 10px rgba(110,231,183,0.5), 0 0 50px 20px rgba(16,185,129,0.2);
     animation-duration: 18s; animation-delay: 3s;
 }
 .glow-orb-3 {
     width: 16px; height: 16px;
     left: 45%; top: 60%;
-    background: radial-gradient(circle, #10b981, #059669);
+    background: #10b981;
     box-shadow: 0 0 40px 16px rgba(16,185,129,0.45), 0 0 80px 32px rgba(16,185,129,0.2);
     animation-duration: 20s; animation-delay: 6s;
 }
@@ -6487,7 +6482,7 @@ input:focus, select:focus, textarea:focus {
 .glow-orb-5 {
     width: 10px; height: 10px;
     left: 85%; top: 55%;
-    background: radial-gradient(circle, #6ee7b7, #10b981);
+    background: #6ee7b7;
     box-shadow: 0 0 28px 12px rgba(110,231,183,0.45), 0 0 56px 22px rgba(16,185,129,0.2);
     animation-duration: 16s; animation-delay: 5s;
 }
@@ -6496,13 +6491,7 @@ input:focus, select:focus, textarea:focus {
     position: absolute;
     width: 200%; height: 300px;
     left: -50%; top: 0;
-    background: linear-gradient(105deg,
-        transparent 20%,
-        rgba(16,185,129,0.08) 35%,
-        rgba(52,211,153,0.15) 45%,
-        rgba(16,185,129,0.08) 55%,
-        transparent 70%
-    );
+    background: transparent;
     animation: auroraSweep 12s ease-in-out infinite;
     filter: blur(8px);
 }
@@ -6510,13 +6499,7 @@ input:focus, select:focus, textarea:focus {
     position: absolute;
     width: 200%; height: 200px;
     left: -50%; top: 40%;
-    background: linear-gradient(115deg,
-        transparent 15%,
-        rgba(16,185,129,0.05) 30%,
-        rgba(52,211,153,0.1) 42%,
-        rgba(16,185,129,0.05) 54%,
-        transparent 65%
-    );
+    background: transparent;
     animation: auroraSweep 16s ease-in-out infinite reverse 4s;
     filter: blur(10px);
 }
@@ -6526,11 +6509,7 @@ input:focus, select:focus, textarea:focus {
     width: 600px; height: 600px;
     left: 50%; top: -60px;
     transform: translateX(-50%);
-    background: radial-gradient(ellipse at 50% 30%,
-        rgba(16,185,129,0.28) 0%,
-        rgba(16,185,129,0.1) 35%,
-        transparent 65%
-    );
+    background: rgba(16,185,129,0.28);
     filter: blur(5px);
     animation: haloPulse 5s ease-in-out infinite;
     pointer-events: none;
@@ -6578,7 +6557,7 @@ input:focus, select:focus, textarea:focus {
 
 /* Logo loading placeholder - shows instantly before image loads */
 .logo-icon {
-    background: radial-gradient(circle at 40% 40%, rgba(16,185,129,0.3), rgba(var(--jt-deep-rgb),0.9)) !important;
+    background: rgba(16,185,129,0.3) !important;
 }
 .logo-icon img[data-logo] {
     /* Will be set by JS - show transparent until ready */
@@ -6586,7 +6565,7 @@ input:focus, select:focus, textarea:focus {
 }
 /* Hero logo placeholder */
 .hero-logo-wrap img[data-logo] {
-    background: radial-gradient(circle at 40% 40%, rgba(16,185,129,0.15), rgba(var(--jt-deep-rgb),0.95));
+    background: rgba(16,185,129,0.15);
 }
 
 </style>
@@ -6627,7 +6606,7 @@ input:focus, select:focus, textarea:focus {
         <nav class="navbar">
             <div class="nav-container">
                 <div class="logo" id="dashLogo" style="position:relative; cursor:pointer;" onclick="toggleQA()">
-                    <div class="logo-icon qa-btn" id="qaBtn" style="background:linear-gradient(135deg,var(--primary),var(--primary-dark)); gap:4px;">
+                    <div class="logo-icon qa-btn" id="qaBtn" style="background:var(--primary); gap:4px;">
                         <span style="width:18px; height:2px; background:#fff; border-radius:1px;"></span>
                         <span style="width:13px; height:2px; background:#fff; border-radius:1px;"></span>
                         <span style="width:18px; height:2px; background:#fff; border-radius:1px;"></span>
@@ -6743,7 +6722,7 @@ input:focus, select:focus, textarea:focus {
                         <!-- Admin-only menu items -->
                         <div id="adminMenuItems" style="display:none;">
                             <div style="border-top:1px solid var(--glass-border); margin:0.5rem 0; padding-top:0.5rem;">
-                                <div class="qa-panel-header" style="background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; padding:0.5rem 1rem; margin:-0.5rem -1rem 0.5rem; font-weight:700;">ADMIN PANEL</div>
+                                <div class="qa-panel-header" style="background:var(--primary); color:#fff; padding:0.5rem 1rem; margin:-0.5rem -1rem 0.5rem; font-weight:700;">ADMIN PANEL</div>
                             </div>
                             <div class="sidebar-item" onclick="event.stopPropagation(); closeQA(); openMakeAnnouncement();">
                                 <div class="si-icon"><svg style="width:16px;height:16px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></div> Make Announcement
@@ -6792,7 +6771,7 @@ input:focus, select:focus, textarea:focus {
                 </div>
                 <div class="nav-links">
                     <!-- Ticket badge (always visible when logged in) -->
-                    <div id="navTicketBadge" style="display:none;align-items:center;gap:0.4rem;padding:0.35rem 0.8rem;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:20px;font-weight:700;font-size:0.82rem;color:#fff;animation:glowPulse 2.4s ease-in-out infinite;">
+                    <div id="navTicketBadge" style="display:none;align-items:center;gap:0.4rem;padding:0.35rem 0.8rem;background:var(--primary);border-radius:20px;font-weight:700;font-size:0.82rem;color:#fff;animation:glowPulse 2.4s ease-in-out infinite;">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M20 12V8H4v4a2 2 0 0 1 0 4v4h16v-4a2 2 0 0 1 0-4zm-4.5 5.5h-7v-2h7v2zm0-9h-7V6h7v2z"/></svg>
                         <span id="ticketCount">0</span>
                     </div>
@@ -6810,7 +6789,7 @@ input:focus, select:focus, textarea:focus {
                 <!-- Profile avatar with dropdown — shown after login on ALL screen sizes -->
                 <div id="navProfileBtn" style="display:none;position:relative;align-items:center;z-index:10004;">
                     <button id="navProfileAvatar" onclick="event.stopPropagation();_toggleUserMenu()"
-                        style="width:36px;height:36px;border-radius:50%;border:2.5px solid rgba(16,185,129,0.55);background:linear-gradient(135deg,#10b981,#059669);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0;font-weight:700;color:#fff;overflow:hidden;padding:0;outline:none;box-shadow:0 2px 8px rgba(16,185,129,0.3);">
+                        style="width:36px;height:36px;border-radius:50%;border:2.5px solid rgba(16,185,129,0.55);background:#10b981;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0;font-weight:700;color:#fff;overflow:hidden;padding:0;outline:none;box-shadow:0 2px 8px rgba(16,185,129,0.3);">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;pointer-events:none;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                     </button>
                     <!-- User dropdown panel — anchored to profile avatar -->
@@ -6829,7 +6808,7 @@ input:focus, select:focus, textarea:focus {
                         overflow:hidden;">
                         <!-- User info header -->
                         <div style="padding:1rem;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;gap:0.75rem;background:rgba(16,185,129,0.06);">
-                            <div id="dropdownAvatarWrap" style="width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--primary),var(--primary-dark));font-size:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                            <div id="dropdownAvatarWrap" style="width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--primary);font-size:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
                             <div style="flex:1;min-width:0;">
                                 <div style="font-weight:600;color:var(--text-primary);font-size:0.9rem;" id="mobileUserName">User</div>
                                 <div style="display:flex;align-items:center;gap:0.4rem;margin-top:0.1rem;">
@@ -6871,7 +6850,7 @@ input:focus, select:focus, textarea:focus {
             <!-- ── Welcome Header ─────────────────────────────────────────── -->
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
                 <div>
-                    <h1 style="font-family:'Syne',sans-serif;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;margin-bottom:0.3rem;background:linear-gradient(135deg,#fbbf24,var(--jt-text) 60%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+                    <h1 style="font-family:'Syne',sans-serif;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;margin-bottom:0.3rem;background:#fbbf24;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
                         Welcome back<span id="dashGreetingName"></span>
                     </h1>
                     <p style="color:var(--text-secondary);font-size:0.9rem;">Here's what's happening with your servers and hosting today.</p>
@@ -7768,7 +7747,7 @@ input:focus, select:focus, textarea:focus {
                                 <div style="font-size:0;display:flex;align-items:center;justify-content:center;width:48px;height:48px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.25);border-radius:12px;color:#60a5fa;box-shadow:0 0 0 1px rgba(59,130,246,0.25),0 0 12px rgba(59,130,246,0.1);margin-left:auto;margin-right:auto;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
                             </div>
                             <div style="background: rgba(var(--jt-fg-rgb),0.1); border-radius: 10px; height: 8px; overflow: hidden;">
-                                <div id="analyticsCPUBar" style="background: linear-gradient(90deg, var(--primary), var(--primary-light)); height: 100%; width: 0%; transition: width 0.5s;"></div>
+                                <div id="analyticsCPUBar" style="background: var(--primary); height: 100%; width: 0%; transition: width 0.5s;"></div>
                             </div>
                         </div>
 
@@ -7781,7 +7760,7 @@ input:focus, select:focus, textarea:focus {
                                 <div style="font-size:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);border-radius:10px;color:#a78bfa;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M9 2v1M9 22v-1M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 7c0-1.1.9-2 2-2h1M3 17c0 1.1.9 2 2 2h1M21 7c0-1.1-.9-2-2-2h-1M21 17c0 1.1-.9 2-2 2h-1M15 6V5M15 18v1M15 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></div>
                             </div>
                             <div style="background: rgba(var(--jt-fg-rgb),0.1); border-radius: 10px; height: 8px; overflow: hidden;">
-                                <div id="analyticsMemoryBar" style="background: linear-gradient(90deg, #3b82f6, #60a5fa); height: 100%; width: 0%; transition: width 0.5s;"></div>
+                                <div id="analyticsMemoryBar" style="background: #3b82f6; height: 100%; width: 0%; transition: width 0.5s;"></div>
                             </div>
                         </div>
 
@@ -7794,7 +7773,7 @@ input:focus, select:focus, textarea:focus {
                                 <div style="font-size:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);border-radius:10px;color:#60a5fa;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></div>
                             </div>
                             <div style="background: rgba(var(--jt-fg-rgb),0.1); border-radius: 10px; height: 8px; overflow: hidden;">
-                                <div id="analyticsDiskBar" style="background: linear-gradient(90deg, #f59e0b, #fbbf24); height: 100%; width: 0%; transition: width 0.5s;"></div>
+                                <div id="analyticsDiskBar" style="background: #f59e0b; height: 100%; width: 0%; transition: width 0.5s;"></div>
                             </div>
                         </div>
 
@@ -8033,7 +8012,7 @@ input:focus, select:focus, textarea:focus {
             <div style="max-width: 1200px; margin: 0 auto;">
                 <div class="pricing-grid">
                     <div class="pricing-card glass-card" style="border: 2px solid var(--primary); transform: scale(1.05);">
-                        <div class="feature-pill" style="margin-bottom: 1rem; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff;">Currently Active</div>
+                        <div class="feature-pill" style="margin-bottom: 1rem; background:var(--primary); color:#fff;">Currently Active</div>
                         <h3>Free Tier</h3>
                         <div class="price">$0</div>
                         <p style="color: var(--text-secondary); margin-bottom: 2rem;">Perfect for getting started</p>
@@ -8050,7 +8029,7 @@ input:focus, select:focus, textarea:focus {
                         <button class="btn btn-primary" style="width: 100%; margin-top: 2rem;" onclick="enterDashboard()">Get Started Free</button>
                     </div>
                     <div class="pricing-card glass-card" style="position:relative; border: 2px solid rgba(139,92,246,0.4);">
-                        <div class="feature-pill" style="margin-bottom: 1rem; background:linear-gradient(135deg,#7c3aed,#5b21b6); color:#fff;">Most Popular</div>
+                        <div class="feature-pill" style="margin-bottom: 1rem; background:#7c3aed; color:#fff;">Most Popular</div>
                         <h3>Pro</h3>
                         <div class="price" style="color:#a78bfa;">₵55<span style="font-size: 1rem; color: var(--text-secondary);">/month</span></div>
                         <p style="color: var(--text-secondary); margin-bottom: 2rem;">For power users</p>
@@ -8065,14 +8044,14 @@ input:focus, select:focus, textarea:focus {
                             <li style="display:flex;align-items:center;gap:0.5rem;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg> Auto Backups</li>
                         </ul>
                         <button class="btn" onclick="initPlanPayment('pro')" id="proPlanBtn"
-                                style="width:100%;margin-top:2rem;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;border:none;padding:0.9rem;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.5rem;">
+                                style="width:100%;margin-top:2rem;background:#7c3aed;color:#fff;border:none;padding:0.9rem;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.5rem;">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
                             Upgrade to Pro — ₵55/mo
                         </button>
                         <p style="text-align:center;font-size:0.72rem;color:var(--text-secondary);margin-top:0.6rem;">Pay securely via MoMo / Card · Paystack</p>
                     </div>
                     <div class="pricing-card glass-card" style="position:relative; border: 2px solid rgba(245,158,11,0.4);">
-                        <div class="feature-pill" style="margin-bottom: 1rem; background:linear-gradient(135deg,#d97706,#b45309); color:#fff;">Maximum Power</div>
+                        <div class="feature-pill" style="margin-bottom: 1rem; background:#d97706; color:#fff;">Maximum Power</div>
                         <h3>Custom</h3>
                         <div class="price" style="color:#fbbf24;">₵90<span style="font-size: 1rem; color: var(--text-secondary);">/month</span></div>
                         <p style="color: var(--text-secondary); margin-bottom: 2rem;">For heavy workloads</p>
@@ -8087,7 +8066,7 @@ input:focus, select:focus, textarea:focus {
                             <li style="display:flex;align-items:center;gap:0.5rem;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg> Custom Integration</li>
                         </ul>
                         <button class="btn" onclick="initPlanPayment('custom')" id="customPlanBtn"
-                                style="width:100%;margin-top:2rem;background:linear-gradient(135deg,#d97706,#b45309);color:#fff;border:none;padding:0.9rem;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.5rem;">
+                                style="width:100%;margin-top:2rem;background:#d97706;color:#fff;border:none;padding:0.9rem;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.5rem;">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
                             Get Custom — ₵90/mo
                         </button>
@@ -8894,7 +8873,7 @@ input:focus, select:focus, textarea:focus {
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
                     <!-- Blog Post 1 -->
                     <div class="glass-card" style="padding: 0; overflow: hidden;">
-                        <div style="height: 200px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                        <div style="height: 200px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 4rem;">
                             
                         </div>
                         <div style="padding: 2rem;">
@@ -8912,7 +8891,7 @@ input:focus, select:focus, textarea:focus {
 
                     <!-- Blog Post 2 -->
                     <div class="glass-card" style="padding: 0; overflow: hidden;">
-                        <div style="height: 200px; background: linear-gradient(135deg, var(--accent-yellow), var(--accent-yellow-dark)); display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                        <div style="height: 200px; background: var(--accent-yellow); display: flex; align-items: center; justify-content: center; font-size: 4rem;">
                             ⚡
                         </div>
                         <div style="padding: 2rem;">
@@ -8930,7 +8909,7 @@ input:focus, select:focus, textarea:focus {
 
                     <!-- Blog Post 3 -->
                     <div class="glass-card" style="padding: 0; overflow: hidden;">
-                        <div style="height: 200px; background: linear-gradient(135deg, var(--primary), var(--accent-yellow)); display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                        <div style="height: 200px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 4rem;">
                             
                         </div>
                         <div style="padding: 2rem;">
@@ -10093,7 +10072,7 @@ input:focus, select:focus, textarea:focus {
                     </div>
 
                     <button id="siteDeployBtn" onclick="runSiteDeployPipeline()"
-                        style="width:100%;padding:0.95rem;background:linear-gradient(135deg,#10b981,#059669);border:none;color:#fff;border-radius:11px;font-size:0.95rem;font-weight:700;cursor:pointer;position:relative;z-index:2;">
+                        style="width:100%;padding:0.95rem;background:#10b981;border:none;color:#fff;border-radius:11px;font-size:0.95rem;font-weight:700;cursor:pointer;position:relative;z-index:2;">
                         Run Full Pipeline
                     </button>
                     <p style="text-align:center;font-size:0.7rem;color:#64748b;margin-top:-0.35rem;">Upload → Extract → Move → Update startup → Start → Deploy domain</p>
@@ -10171,7 +10150,7 @@ input:focus, select:focus, textarea:focus {
             @keyframes sw-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
             @keyframes sw-spin  { to{transform:rotate(360deg)} }
             @keyframes sw-pop   { 0%{opacity:0;transform:scale(0.92)} 100%{opacity:1;transform:scale(1)} }
-            .sw-succ-btn { display:block; width:100%; padding:0.9rem; background:linear-gradient(135deg,#10b981,#059669); border:none; color:#fff; border-radius:12px; font-weight:700; font-size:0.95rem; cursor:pointer; text-align:center; text-decoration:none; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+            .sw-succ-btn { display:block; width:100%; padding:0.9rem; background:#10b981; border:none; color:#fff; border-radius:12px; font-weight:700; font-size:0.95rem; cursor:pointer; text-align:center; text-decoration:none; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
             .sw-succ-btn:active { opacity:0.85; }
             .sw-succ-sm { display:block; padding:0.7rem 0.3rem; background:rgba(16,185,129,0.08); border:1.5px solid rgba(16,185,129,0.22); color:#34d399; border-radius:10px; cursor:pointer; font-size:0.78rem; font-weight:600; text-align:center; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
             .sw-succ-sm:active { opacity:0.8; }
@@ -10202,7 +10181,7 @@ input:focus, select:focus, textarea:focus {
                             <span>DNS propagation</span><span id="swDnsSec">45s</span>
                         </div>
                         <div style="height:5px;background:rgba(var(--jt-fg-rgb),0.06);border-radius:5px;overflow:hidden;">
-                            <div id="swDnsFill" style="height:100%;width:0%;background:linear-gradient(90deg,#10b981,#34d399);border-radius:5px;transition:width 0.8s linear;"></div>
+                            <div id="swDnsFill" style="height:100%;width:0%;background:#10b981;border-radius:5px;transition:width 0.8s linear;"></div>
                         </div>
                     </div>
                 </div>
@@ -10292,8 +10271,8 @@ input:focus, select:focus, textarea:focus {
 
             <!-- Hero -->
             <div style="text-align:center; margin-bottom:2.5rem; padding:0 1rem;">
-                <div style="display:inline-flex;align-items:center;justify-content:center;width:68px;height:68px;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:20px;font-size:1.9rem;margin-bottom:1.25rem;box-shadow:0 8px 32px rgba(245,158,11,0.35);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:34px;height:34px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-                <h1 style="font-family:'Syne',sans-serif,sans-serif;font-size:clamp(1.6rem,5vw,2.6rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:0.75rem;background:linear-gradient(135deg,#fbbf24 0%,var(--jt-text) 60%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+                <div style="display:inline-flex;align-items:center;justify-content:center;width:68px;height:68px;background:#f59e0b;border-radius:20px;font-size:1.9rem;margin-bottom:1.25rem;box-shadow:0 8px 32px rgba(245,158,11,0.35);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:34px;height:34px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                <h1 style="font-family:'Syne',sans-serif,sans-serif;font-size:clamp(1.6rem,5vw,2.6rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:0.75rem;background:#fbbf24;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
                     Choose Your Deployment Method
                 </h1>
                 <p style="color:var(--text-secondary);font-size:clamp(0.88rem,2.5vw,1rem);max-width:500px;margin:0 auto;line-height:1.7;">
@@ -10308,7 +10287,7 @@ input:focus, select:focus, textarea:focus {
                 <!-- Card 1: Quick Domain -->
                 <div class="deploy-card deploy-card--green">
                     <div class="deploy-card__badge deploy-card__badge--green">✅ AVAILABLE NOW</div>
-                    <div class="deploy-card__icon" style="background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 4px 20px rgba(16,185,129,0.4);display:flex;align-items:center;justify-content:center;"><svg style="width:24px;height:24px;color:#f59e0b;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" ><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+                    <div class="deploy-card__icon" style="background:#10b981;box-shadow:0 4px 20px rgba(16,185,129,0.4);display:flex;align-items:center;justify-content:center;"><svg style="width:24px;height:24px;color:#f59e0b;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" ><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
                     <h2 class="deploy-card__title">Quick Domain</h2>
                     <p class="deploy-card__desc">Instant subdomain in seconds. Get free SSL automatically on Cloudflare-compatible ports. Any other port works via plain DNS.</p>
 
@@ -10330,14 +10309,14 @@ input:focus, select:focus, textarea:focus {
 
                     <div style="display:flex;gap:0.6rem;margin-top:0.5rem;">
                         <button onclick="openManualNoSSL()" style="flex:1;padding:0.65rem 0.5rem;background:rgba(var(--jt-fg-rgb),0.06);border:1.5px solid rgba(var(--jt-fg-rgb),0.12);color:var(--text-secondary);border-radius:9px;cursor:pointer;font-size:0.78rem;font-weight:600;">✋ Manual Entry</button>
-                        <button onclick="SW.domainMode='nossl';openSiteWelcome()" style="flex:1;padding:0.65rem 0.5rem;background:linear-gradient(135deg,#10b981,#059669);border:none;color:#fff;border-radius:9px;cursor:pointer;font-size:0.78rem;font-weight:700;">Auto Deploy</button>
+                        <button onclick="SW.domainMode='nossl';openSiteWelcome()" style="flex:1;padding:0.65rem 0.5rem;background:#10b981;border:none;color:#fff;border-radius:9px;cursor:pointer;font-size:0.78rem;font-weight:700;">Auto Deploy</button>
                     </div>
                 </div>
 
                 <!-- Card 2: SSL Any Port -->
                 <div class="deploy-card deploy-card--purple">
                     <div class="deploy-card__badge deploy-card__badge--purple">🔒 NOW LIVE</div>
-                    <div class="deploy-card__icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);box-shadow:0 4px 20px rgba(139,92,246,0.4);display:flex;align-items:center;justify-content:center;"><svg style="width:24px;height:24px;color:#8b5cf6;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" ><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                    <div class="deploy-card__icon" style="background:#8b5cf6;box-shadow:0 4px 20px rgba(139,92,246,0.4);display:flex;align-items:center;justify-content:center;"><svg style="width:24px;height:24px;color:#8b5cf6;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" ><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
                     <h2 class="deploy-card__title">SSL on Any Port</h2>
                     <p class="deploy-card__desc">Powered by Cloudflare Tunnel. Full HTTPS on <em>every</em> port — 20240, 25565, 3000, or anything your server runs on.</p>
 
@@ -10356,7 +10335,7 @@ input:focus, select:focus, textarea:focus {
 
                     <div style="display:flex;gap:0.6rem;margin-top:0.5rem;">
                         <button onclick="openTunnelSSL()" style="flex:1;padding:0.65rem 0.5rem;background:rgba(var(--jt-fg-rgb),0.06);border:1.5px solid rgba(var(--jt-fg-rgb),0.12);color:var(--text-secondary);border-radius:9px;cursor:pointer;font-size:0.78rem;font-weight:600;">✋ Manual Entry</button>
-                        <button onclick="SW.domainMode='ssl';openSiteWelcome()" style="flex:1;padding:0.65rem 0.5rem;background:linear-gradient(135deg,#8b5cf6,#7c3aed);border:none;color:#fff;border-radius:9px;cursor:pointer;font-size:0.78rem;font-weight:700;">Auto Deploy</button>
+                        <button onclick="SW.domainMode='ssl';openSiteWelcome()" style="flex:1;padding:0.65rem 0.5rem;background:#8b5cf6;border:none;color:#fff;border-radius:9px;cursor:pointer;font-size:0.78rem;font-weight:700;">Auto Deploy</button>
                     </div>
                 </div>
             </div>
@@ -10389,7 +10368,7 @@ input:focus, select:focus, textarea:focus {
         <div class="page-container">
             <div class="page-header">
                 <div class="page-icon"><svg style="width:34px;height:34px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" ><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-                <h1 class="page-title" style="background:linear-gradient(135deg,#c4b5fd,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">SSL on Any Port</h1>
+                <h1 class="page-title" style="background:#c4b5fd;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">SSL on Any Port</h1>
                 <p class="page-description">Full HTTPS on every port via Cloudflare Tunnel — no exceptions</p>
             </div>
 
@@ -10456,7 +10435,7 @@ input:focus, select:focus, textarea:focus {
                     <div id="tunnelMsg"></div>
 
                     <button id="tunnelSubmitBtn" onclick="createTunnelSubdomain()"
-                            style="width:100%;padding:1rem;background:linear-gradient(135deg,#8b5cf6,#7c3aed);border:none;color:#fff;border-radius:12px;cursor:pointer;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:0.6rem;">
+                            style="width:100%;padding:1rem;background:#8b5cf6;border:none;color:#fff;border-radius:12px;cursor:pointer;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:0.6rem;">
                         🔒 <span>Create SSL Subdomain</span>
                     </button>
                     <p style="text-align:center;font-size:0.78rem;color:var(--text-secondary);margin-top:0.75rem;">Free · Instant · Powered by Cloudflare Tunnel</p>
@@ -10493,8 +10472,8 @@ input:focus, select:focus, textarea:focus {
             .swp-bg {
                 position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;
                 background:
-                    radial-gradient(ellipse 60% 45% at 20% 30%, rgba(16,185,129,0.07) 0%, transparent 70%),
-                    radial-gradient(ellipse 50% 40% at 80% 70%, rgba(139,92,246,0.06) 0%, transparent 70%);
+                    rgba(16,185,129,0.07),
+                    rgba(139,92,246,0.06);
             }
             .swp-wrap {
                 position:relative;z-index:1;
@@ -10516,7 +10495,7 @@ input:focus, select:focus, textarea:focus {
                 font-size:clamp(1.85rem,5vw,2.8rem);
                 font-weight:800;letter-spacing:-0.03em;
                 text-align:center;margin-bottom:0.65rem;
-                background:linear-gradient(135deg,var(--jt-text) 30%,var(--primary) 100%);
+                background:var(--jt-text);
                 -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
             }
             .swp-sub {
@@ -10653,7 +10632,7 @@ input:focus, select:focus, textarea:focus {
 
                 <!-- New server card -->
                 <button class="swp-card swp-card--new" onclick="openSiteLangPage()" aria-label="Create a new site server">
-                    <div class="swp-icon-wrap" style="background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 6px 24px rgba(16,185,129,0.35);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+                    <div class="swp-icon-wrap" style="background:#10b981;box-shadow:0 6px 24px rgba(16,185,129,0.35);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
                     <div class="swp-card-title" style="color:#34d399;">Create a new site server</div>
                     <div class="swp-card-desc">We spin up a Pterodactyl server for you, configure the right egg, and walk you through deployment step by step.</div>
                     <ul class="swp-card-features">
@@ -10662,15 +10641,15 @@ input:focus, select:focus, textarea:focus {
                         <li><span class="swp-tick" style="color:#10b981;">✓</span> Node.js, Python, Nginx, PHP supported</li>
                         <li><span class="swp-tick" style="color:#10b981;">✓</span> Zero manual setup required</li>
                     </ul>
-                    <div class="swp-card-cta" style="background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(5,150,105,0.1));border:1px solid rgba(16,185,129,0.35);color:#34d399;">
+                    <div class="swp-card-cta" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.35);color:#34d399;">
                         <span>Start building</span>
-                        <div class="swp-arrow" style="background:linear-gradient(135deg,#10b981,#059669);">→</div>
+                        <div class="swp-arrow" style="background:#10b981;">→</div>
                     </div>
                 </button>
 
                 <!-- Existing server card -->
                 <button class="swp-card swp-card--existing" onclick="openSiteDeployPage()" aria-label="Use existing server">
-                    <div class="swp-icon-wrap" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);box-shadow:0 6px 24px rgba(139,92,246,0.32);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+                    <div class="swp-icon-wrap" style="background:#8b5cf6;box-shadow:0 6px 24px rgba(139,92,246,0.32);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
                     <div class="swp-card-title" style="color:#c4b5fd;">I already have a server</div>
                     <div class="swp-card-desc">Connect your existing Pterodactyl server. Enter your client API key, panel URL and server ID to run the full deploy pipeline.</div>
                     <ul class="swp-card-features">
@@ -10681,7 +10660,7 @@ input:focus, select:focus, textarea:focus {
                     </ul>
                     <div class="swp-card-cta" style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.32);color:#c4b5fd;">
                         <span>Connect server</span>
-                        <div class="swp-arrow" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);">→</div>
+                        <div class="swp-arrow" style="background:#8b5cf6;">→</div>
                     </div>
                 </button>
 
@@ -10777,7 +10756,7 @@ input:focus, select:focus, textarea:focus {
                 border-color: rgba(63,185,80,0.22);
                 border-left-color: #3fb950;
             }
-            .sl-card--node::before { background: radial-gradient(ellipse at left, rgba(63,185,80,0.08) 0%, transparent 70%); }
+            .sl-card--node::before { background: rgba(63,185,80,0.08); }
             .sl-card--node:hover { box-shadow: 0 12px 40px rgba(63,185,80,0.15); border-color: rgba(63,185,80,0.5); border-left-color: #3fb950; }
 
             /* Python */
@@ -10786,7 +10765,7 @@ input:focus, select:focus, textarea:focus {
                 border-color: rgba(121,192,255,0.22);
                 border-left-color: #79c0ff;
             }
-            .sl-card--python::before { background: radial-gradient(ellipse at left, rgba(121,192,255,0.08) 0%, transparent 70%); }
+            .sl-card--python::before { background: rgba(121,192,255,0.08); }
             .sl-card--python:hover { box-shadow: 0 12px 40px rgba(121,192,255,0.15); border-color: rgba(121,192,255,0.5); border-left-color: #79c0ff; }
 
             /* Static */
@@ -10795,7 +10774,7 @@ input:focus, select:focus, textarea:focus {
                 border-color: rgba(245,158,11,0.22);
                 border-left-color: #f59e0b;
             }
-            .sl-card--static::before { background: radial-gradient(ellipse at left, rgba(245,158,11,0.08) 0%, transparent 70%); }
+            .sl-card--static::before { background: rgba(245,158,11,0.08); }
             .sl-card--static:hover { box-shadow: 0 12px 40px rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.5); border-left-color: #f59e0b; }
 
             /* Apache */
@@ -10804,7 +10783,7 @@ input:focus, select:focus, textarea:focus {
                 border-color: rgba(239,68,68,0.22);
                 border-left-color: #ef4444;
             }
-            .sl-card--apache::before { background: radial-gradient(ellipse at left, rgba(239,68,68,0.08) 0%, transparent 70%); }
+            .sl-card--apache::before { background: rgba(239,68,68,0.08); }
             .sl-card--apache:hover { box-shadow: 0 12px 40px rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.5); border-left-color: #ef4444; }
 
             .sl-icon-wrap {
@@ -10887,7 +10866,7 @@ input:focus, select:focus, textarea:focus {
 
                     <!-- Node.js -->
                     <button class="sl-card sl-card--node" onclick="selectSiteLanguage('nodejs')" aria-label="Select Node.js stack">
-                        <div class="sl-icon-wrap" style="background:linear-gradient(135deg,rgba(63,185,80,0.22),rgba(63,185,80,0.08));"><span style="display:inline-block;width:8px;height:8px;background:#10b981;border-radius:50%;box-shadow:0 0 6px rgba(16,185,129,0.6);vertical-align:middle;margin-right:4px;"></span></div>
+                        <div class="sl-icon-wrap" style="background:rgba(63,185,80,0.22);"><span style="display:inline-block;width:8px;height:8px;background:#10b981;border-radius:50%;box-shadow:0 0 6px rgba(16,185,129,0.6);vertical-align:middle;margin-right:4px;"></span></div>
                         <div class="sl-text">
                             <div class="sl-lang-name" style="color:#3fb950;">Node.js</div>
                             <div class="sl-lang-desc">Express, Fastify, NestJS, Next.js — any Node server</div>
@@ -10898,7 +10877,7 @@ input:focus, select:focus, textarea:focus {
 
                     <!-- Python -->
                     <button class="sl-card sl-card--python" onclick="selectSiteLanguage('python')" aria-label="Select Python stack">
-                        <div class="sl-icon-wrap" style="background:linear-gradient(135deg,rgba(121,192,255,0.22),rgba(121,192,255,0.08));"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#79c0ff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+                        <div class="sl-icon-wrap" style="background:rgba(121,192,255,0.22);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#79c0ff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
                         <div class="sl-text">
                             <div class="sl-lang-name" style="color:#79c0ff;">Python</div>
                             <div class="sl-lang-desc">Flask, FastAPI, Django — any Python web app</div>
@@ -10909,7 +10888,7 @@ input:focus, select:focus, textarea:focus {
 
                     <!-- Static / Nginx -->
                     <button class="sl-card sl-card--static" onclick="selectSiteLanguage('nginx')" aria-label="Select Static/Nginx stack">
-                        <div class="sl-icon-wrap" style="background:linear-gradient(135deg,rgba(245,158,11,0.22),rgba(245,158,11,0.08));"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+                        <div class="sl-icon-wrap" style="background:rgba(245,158,11,0.22);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
                         <div class="sl-text">
                             <div class="sl-lang-name" style="color:#f59e0b;">Static / Webserver</div>
                             <div class="sl-lang-desc">HTML/CSS/JS, React builds, Vue — served by Nginx</div>
@@ -10920,7 +10899,7 @@ input:focus, select:focus, textarea:focus {
 
                     <!-- Apache / PHP -->
                     <button class="sl-card sl-card--apache" onclick="selectSiteLanguage('apache')" aria-label="Select Apache/PHP stack">
-                        <div class="sl-icon-wrap" style="background:linear-gradient(135deg,rgba(239,68,68,0.22),rgba(239,68,68,0.08));"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg></div>
+                        <div class="sl-icon-wrap" style="background:rgba(239,68,68,0.22);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg></div>
                         <div class="sl-text">
                             <div class="sl-lang-name" style="color:#ef4444;">Apache / PHP</div>
                             <div class="sl-lang-desc">PHP sites, WordPress, Laravel — Apache server</div>
@@ -11556,7 +11535,7 @@ input:focus, select:focus, textarea:focus {
                 <div style="background:var(--jt-bg);border:1px solid rgba(16,185,129,0.3);border-radius:20px;padding:2rem;max-width:400px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,0.5);">
                     <!-- Header -->
                     <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:1.5rem;">
-                        <div style="width:46px;height:46px;background:linear-gradient(135deg,#10b981,#059669);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+                        <div style="width:46px;height:46px;background:#10b981;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
                         <div>
                             <h3 style="color:var(--text-primary);font-size:1.1rem;font-weight:700;margin-bottom:0.1rem;">Referral Code</h3>
                             <p style="color:var(--text-secondary);font-size:0.8rem;">Enter a code to earn bonus tickets</p>
@@ -11592,7 +11571,7 @@ input:focus, select:focus, textarea:focus {
                             Cancel
                         </button>
                         <button id="_referralApplyBtn" onclick="_applyReferral()"
-                                style="flex:1;padding:0.8rem;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border:none;color:#fff;border-radius:10px;cursor:pointer;font-size:0.9rem;font-weight:700;">
+                                style="flex:1;padding:0.8rem;background:var(--primary);border:none;color:#fff;border-radius:10px;cursor:pointer;font-size:0.9rem;font-weight:700;">
                             🎁 Apply Code
                         </button>
                     </div>
@@ -11941,7 +11920,7 @@ input:focus, select:focus, textarea:focus {
             // Show countdown card in UI while terminal ticks
             successCard.style.display = 'block';
             successCard.innerHTML = `
-                <div style="background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(109,40,217,0.08));
+                <div style="background:rgba(139,92,246,0.12);
                              border:1.5px solid rgba(139,92,246,0.45);border-radius:20px;padding:2rem;
                              text-align:center;">
                     <div style="width:44px;height:44px;border:3.5px solid rgba(139,92,246,0.2);border-top-color:#8b5cf6;border-radius:50%;animation:sslSpin 0.8s linear infinite;margin:0 auto 1rem;"></div>
@@ -12003,7 +11982,7 @@ input:focus, select:focus, textarea:focus {
             // Swap card to screenshot-loading state
             const screenshotUrl = 'https://api.apiflash.com/v1/urltoimage?access_key=a708fed7f86ed093e57b67f6cd92a5b4&url=' + encodeURIComponent(finalUrl) + '&width=1024&height=768&format=png&delay=2&fresh=true';
             successCard.innerHTML = `
-                <div style="background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(109,40,217,0.08));border:1.5px solid rgba(139,92,246,0.45);border-radius:20px;padding:2rem;text-align:center;">
+                <div style="background:rgba(139,92,246,0.12);border:1.5px solid rgba(139,92,246,0.45);border-radius:20px;padding:2rem;text-align:center;">
                     <div style="width:44px;height:44px;border:3.5px solid rgba(139,92,246,0.2);border-top-color:#8b5cf6;border-radius:50%;animation:sslSpin 0.8s linear infinite;margin:0 auto 1rem;"></div>
                     <div style="font-size:0.85rem;color:#a78bfa;font-family:monospace;" id="sslPreScreenMsg">Taking screenshot…</div>
                 </div>`;
@@ -12064,9 +12043,9 @@ input:focus, select:focus, textarea:focus {
                 </div>` : '';
 
             successCard.innerHTML = `
-                <div style="background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(109,40,217,0.08));border:1.5px solid rgba(139,92,246,0.45);border-radius:20px;padding:1.25rem;text-align:center;position:relative;overflow:hidden;box-sizing:border-box;width:100%;">
+                <div style="background:rgba(139,92,246,0.12);border:1.5px solid rgba(139,92,246,0.45);border-radius:20px;padding:1.25rem;text-align:center;position:relative;overflow:hidden;box-sizing:border-box;width:100%;">
 
-                    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,0.18) 0%,transparent 70%);pointer-events:none;"></div>
+                    <div style="position:absolute;inset:0;background:rgba(139,92,246,0.18);pointer-events:none;"></div>
 
                     <div style="font-size:2.4rem;margin-bottom:0.4rem;"></div>
                     <h2 style="font-family:'Syne',sans-serif,sans-serif;font-size:1.3rem;font-weight:800;color:#c4b5fd;margin-bottom:0.3rem;">Congratulations!</h2>
@@ -12081,7 +12060,7 @@ input:focus, select:focus, textarea:focus {
                                   word-break:break-all;overflow-wrap:anywhere;display:block;
                                   margin-bottom:0.6rem;line-height:1.5;">${finalUrl}</a>
                         <div style="display:flex;gap:0.4rem;justify-content:center;flex-wrap:wrap;">
-                            <span style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:0.22rem 0.65rem;border-radius:20px;font-size:0.7rem;font-weight:700;">🔒 FULL SSL</span>
+                            <span style="background:#10b981;color:#fff;padding:0.22rem 0.65rem;border-radius:20px;font-size:0.7rem;font-weight:700;">🔒 FULL SSL</span>
                             <span style="background:rgba(139,92,246,0.2);color:#a78bfa;border:1px solid rgba(139,92,246,0.35);padding:0.22rem 0.65rem;border-radius:20px;font-size:0.7rem;font-weight:700;">TUNNEL</span>
                         </div>
                     </div>
@@ -12121,7 +12100,7 @@ input:focus, select:focus, textarea:focus {
 
                     <div style="display:flex;flex-direction:column;gap:0.5rem;">
                         <button onclick="window.open('${finalUrl}','_blank')"
-                            style="width:100%;padding:0.85rem;background:linear-gradient(135deg,#8b5cf6,#7c3aed);border:none;color:#fff;border-radius:10px;cursor:pointer;font-weight:700;font-size:0.9rem;">
+                            style="width:100%;padding:0.85rem;background:#8b5cf6;border:none;color:#fff;border-radius:10px;cursor:pointer;font-weight:700;font-size:0.9rem;">
                             🌐 Visit Site
                         </button>
                         <div style="display:flex;gap:0.5rem;">
@@ -12205,11 +12184,11 @@ input:focus, select:focus, textarea:focus {
                 icon.style.margin = '0 auto 0.75rem';
                 icon.style.borderRadius = '20px';
                 if (isSSL) {
-                    icon.style.background = 'linear-gradient(135deg,#8b5cf6,#7c3aed)';
+                    icon.style.background = '#8b5cf6';
                     icon.style.boxShadow = '0 8px 32px rgba(139,92,246,0.35)';
                     icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:32px;height:32px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
                 } else {
-                    icon.style.background = 'linear-gradient(135deg,#10b981,#059669)';
+                    icon.style.background = '#10b981';
                     icon.style.boxShadow = '0 8px 32px rgba(16,185,129,0.35)';
                     icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:32px;height:32px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
                 }
@@ -12907,7 +12886,7 @@ input:focus, select:focus, textarea:focus {
             if (sslBadge) {
                 sslBadge.textContent   = isSSL ? 'SSL Active' : '🌐 DNS Active';
                 sslBadge.style.cssText = isSSL
-                    ? 'background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff;padding:0.2rem 0.6rem;border-radius:20px;font-size:0.62rem;font-weight:700;'
+                    ? 'background:#8b5cf6;color:#fff;padding:0.2rem 0.6rem;border-radius:20px;font-size:0.62rem;font-weight:700;'
                     : 'background:rgba(16,185,129,0.12);color:#34d399;border:1px solid rgba(16,185,129,0.25);padding:0.2rem 0.6rem;border-radius:20px;font-size:0.62rem;font-weight:700;';
             }
 
@@ -13913,7 +13892,7 @@ input:focus, select:focus, textarea:focus {
                     if(ub && !ub.querySelector('.admin-badge')) {
                         var ab = document.createElement('span'); ab.className='admin-badge';
                         ab.textContent='ADMIN';
-                        ab.style.cssText='background:linear-gradient(135deg,#ef4444,#dc2626);padding:0.2rem 0.5rem;border-radius:10px;font-size:0.7rem;font-weight:800;margin-left:0.5rem;';
+                        ab.style.cssText='background:#ef4444;padding:0.2rem 0.5rem;border-radius:10px;font-size:0.7rem;font-weight:800;margin-left:0.5rem;';
                         ub.appendChild(ab);
                     }
                 }
@@ -14439,7 +14418,7 @@ input:focus, select:focus, textarea:focus {
                                 <span style="color:var(--primary); font-weight:700;">${avgCpu}%</span>
                             </div>
                             <div style="background:rgba(var(--jt-surface-rgb),0.5); height:12px; border-radius:6px; overflow:hidden;">
-                                <div style="background:linear-gradient(90deg, var(--primary), var(--primary-dark)); height:100%; width:${Math.min(avgCpu, 100)}%; transition:width 0.5s;"></div>
+                                <div style="background:var(--primary); height:100%; width:${Math.min(avgCpu, 100)}%; transition:width 0.5s;"></div>
                             </div>
                         </div>
                         
@@ -14449,7 +14428,7 @@ input:focus, select:focus, textarea:focus {
                                 <span style="color:var(--primary); font-weight:700;">${(totalMemory / 1024 / 1024).toFixed(0)} MB / ${(maxMemory / 1024 / 1024).toFixed(0)} MB (${memoryPercent}%)</span>
                             </div>
                             <div style="background:rgba(var(--jt-surface-rgb),0.5); height:12px; border-radius:6px; overflow:hidden;">
-                                <div style="background:linear-gradient(90deg, var(--primary), var(--primary-dark)); height:100%; width:${memoryPercent}%; transition:width 0.5s;"></div>
+                                <div style="background:var(--primary); height:100%; width:${memoryPercent}%; transition:width 0.5s;"></div>
                             </div>
                         </div>
                         
@@ -14459,7 +14438,7 @@ input:focus, select:focus, textarea:focus {
                                 <span style="color:var(--primary); font-weight:700;">${(totalDisk / 1024 / 1024).toFixed(0)} MB / ${(maxDisk / 1024 / 1024).toFixed(0)} MB (${diskPercent}%)</span>
                             </div>
                             <div style="background:rgba(var(--jt-surface-rgb),0.5); height:12px; border-radius:6px; overflow:hidden;">
-                                <div style="background:linear-gradient(90deg, var(--primary), var(--primary-dark)); height:100%; width:${diskPercent}%; transition:width 0.5s;"></div>
+                                <div style="background:var(--primary); height:100%; width:${diskPercent}%; transition:width 0.5s;"></div>
                             </div>
                         </div>
                     </div>
@@ -14704,7 +14683,7 @@ input:focus, select:focus, textarea:focus {
                                 ${(totalMemUsed / 1024).toFixed(2)} GB / ${(totalMemLimit / 1024).toFixed(2)} GB
                             </div>
                             <div style="background: var(--glass-border); height: 8px; border-radius: 4px; overflow: hidden;">
-                                <div style="background: linear-gradient(90deg, var(--primary), var(--primary-light)); height: 100%; width: ${Math.min(memPercent, 100)}%; transition: width 0.3s;"></div>
+                                <div style="background: var(--primary); height: 100%; width: ${Math.min(memPercent, 100)}%; transition: width 0.3s;"></div>
                             </div>
                         </div>
                         
@@ -14720,7 +14699,7 @@ input:focus, select:focus, textarea:focus {
                                 ${(totalDiskUsed / 1024).toFixed(2)} GB / ${(totalDiskLimit / 1024).toFixed(2)} GB
                             </div>
                             <div style="background: var(--glass-border); height: 8px; border-radius: 4px; overflow: hidden;">
-                                <div style="background: linear-gradient(90deg, #3b82f6, #60a5fa); height: 100%; width: ${Math.min(diskPercent, 100)}%; transition: width 0.3s;"></div>
+                                <div style="background: #3b82f6; height: 100%; width: ${Math.min(diskPercent, 100)}%; transition: width 0.3s;"></div>
                             </div>
                         </div>
                         
@@ -14736,7 +14715,7 @@ input:focus, select:focus, textarea:focus {
                                 ${totalCpuUsed.toFixed(1)}% / ${totalCpuLimit}%
                             </div>
                             <div style="background: var(--glass-border); height: 8px; border-radius: 4px; overflow: hidden;">
-                                <div style="background: linear-gradient(90deg, #fbbf24, #fcd34d); height: 100%; width: ${Math.min(cpuPercent, 100)}%; transition: width 0.3s;"></div>
+                                <div style="background: #fbbf24; height: 100%; width: ${Math.min(cpuPercent, 100)}%; transition: width 0.3s;"></div>
                             </div>
                         </div>
                     </div>
@@ -14898,7 +14877,7 @@ input:focus, select:focus, textarea:focus {
                     
                     html += `
                         <div class="glass-card" style="position:relative; padding-left:3rem;">
-                            <div style="position:absolute; left:1rem; top:1.5rem; width:24px; height:24px; background:linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; color:#fff;">
+                            <div style="position:absolute; left:1rem; top:1.5rem; width:24px; height:24px; background:var(--primary); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; color:#fff;">
                                 ${sortedServers.length - index}
                             </div>
                             <div style="color:var(--primary); font-weight:700; margin-bottom:0.5rem;">${attr.name || 'Server'}</div>
@@ -15524,7 +15503,7 @@ input:focus, select:focus, textarea:focus {
                 
                 content.innerHTML = `
                     <div class="glass-card" style="text-align: center; padding: 3rem;">
-                        <div id="authPageBigAvatar" style="width:120px;height:120px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:50%;margin:0 auto 2rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:700;color:#fff;box-shadow:0 10px 40px rgba(16,185,129,0.3);overflow:hidden;">👤</div>
+                        <div id="authPageBigAvatar" style="width:120px;height:120px;background:var(--primary);border-radius:50%;margin:0 auto 2rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:700;color:#fff;box-shadow:0 10px 40px rgba(16,185,129,0.3);overflow:hidden;">👤</div>
                         <h3 style="font-family: 'Syne', sans-serif; font-size: 2rem; margin-bottom: 0.5rem; color: var(--primary);">${user.username}</h3>
                         <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem;">${user.email}</p>
                         
@@ -15924,7 +15903,7 @@ input:focus, select:focus, textarea:focus {
               <div id="otpMsg" style="min-height:1.2rem;margin-bottom:0.75rem;font-size:0.82rem;"></div>
 
               <button onclick="_otpSubmit()" id="otpVerifyBtn"
-                style="width:100%;padding:0.8rem;background:linear-gradient(135deg,#10b981,#059669);border:none;border-radius:11px;
+                style="width:100%;padding:0.8rem;background:#10b981;border:none;border-radius:11px;
                 color:#fff;font-size:0.92rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(16,185,129,0.3);
                 transition:opacity 0.15s;">
                 ✅ Verify Code
@@ -16346,9 +16325,9 @@ input:focus, select:focus, textarea:focus {
             };
             const lim = PLAN_LIMITS[userPlan] || PLAN_LIMITS.free;
             const planBadge = userPlan === 'pro'
-                ? `<span style="background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;border-radius:6px;padding:0.15rem 0.5rem;font-size:0.75rem;font-weight:700;margin-left:0.4rem;">PRO</span>`
+                ? `<span style="background:#7c3aed;color:#fff;border-radius:6px;padding:0.15rem 0.5rem;font-size:0.75rem;font-weight:700;margin-left:0.4rem;">PRO</span>`
                 : userPlan === 'custom'
-                ? `<span style="background:linear-gradient(135deg,#d97706,#b45309);color:#fff;border-radius:6px;padding:0.15rem 0.5rem;font-size:0.75rem;font-weight:700;margin-left:0.4rem;">CUSTOM</span>`
+                ? `<span style="background:#d97706;color:#fff;border-radius:6px;padding:0.15rem 0.5rem;font-size:0.75rem;font-weight:700;margin-left:0.4rem;">CUSTOM</span>`
                 : '';
             const resourcesLabel = userPlan === 'free'
                 ? '(free tier limits)'
@@ -16363,8 +16342,8 @@ input:focus, select:focus, textarea:focus {
             document.getElementById('createServerPageContent').innerHTML = `
 
                 <!-- Panel & ticket info banner -->
-                <div style="background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(5,150,105,0.06));border:1px solid rgba(16,185,129,0.3);border-radius:16px;padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
-                    <div style="width:42px;height:42px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">🖥️</div>
+                <div style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);border-radius:16px;padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+                    <div style="width:42px;height:42px;background:var(--primary);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">🖥️</div>
                     <div style="flex:1;min-width:0;">
                         <div style="font-size:0.75rem;color:var(--text-secondary);margin-bottom:0.1rem;">Creating server on</div>
                         <div style="font-size:1rem;font-weight:700;color:var(--primary);">${panelLabel}</div>
@@ -16950,7 +16929,7 @@ input:focus, select:focus, textarea:focus {
                                         <span style="color:#60a5fa;font-weight:600;">${mem >= 1024 ? (mem/1024).toFixed(1)+'GB' : mem+'MB'}</span>
                                     </div>
                                     <div style="background:rgba(var(--jt-surface-rgb),0.6);height:5px;border-radius:3px;overflow:hidden;">
-                                        <div style="background:linear-gradient(90deg,#3b82f6,#60a5fa);height:100%;width:${memPct}%;border-radius:3px;"></div>
+                                        <div style="background:#3b82f6;height:100%;width:${memPct}%;border-radius:3px;"></div>
                                     </div>
                                 </div>
                                 <div>
@@ -16959,7 +16938,7 @@ input:focus, select:focus, textarea:focus {
                                         <span style="color:#f59e0b;font-weight:600;">${disk >= 1024 ? (disk/1024).toFixed(0)+'GB' : disk+'MB'}</span>
                                     </div>
                                     <div style="background:rgba(var(--jt-surface-rgb),0.6);height:5px;border-radius:3px;overflow:hidden;">
-                                        <div style="background:linear-gradient(90deg,#d97706,#f59e0b);height:100%;width:${diskPct}%;border-radius:3px;"></div>
+                                        <div style="background:#d97706;height:100%;width:${diskPct}%;border-radius:3px;"></div>
                                     </div>
                                 </div>
                                 <div>
@@ -16968,7 +16947,7 @@ input:focus, select:focus, textarea:focus {
                                         <span style="color:#10b981;font-weight:600;">${cpu}%</span>
                                     </div>
                                     <div style="background:rgba(var(--jt-surface-rgb),0.6);height:5px;border-radius:3px;overflow:hidden;">
-                                        <div style="background:linear-gradient(90deg,#059669,#10b981);height:100%;width:${cpuPct}%;border-radius:3px;"></div>
+                                        <div style="background:#059669;height:100%;width:${cpuPct}%;border-radius:3px;"></div>
                                     </div>
                                 </div>
                             </div>
@@ -17222,7 +17201,7 @@ input:focus, select:focus, textarea:focus {
                                             <span style="color: var(--primary); font-weight: 600;">${stats.cpu.toFixed(1)}%</span>
                                         </div>
                                         <div style="background: rgba(var(--jt-fg-rgb),0.1); border-radius: 10px; height: 8px; overflow: hidden;">
-                                            <div style="background: linear-gradient(90deg, var(--primary), var(--primary-light)); height: 100%; width: ${Math.min(stats.cpu, 100)}%; transition: width 0.5s;"></div>
+                                            <div style="background: var(--primary); height: 100%; width: ${Math.min(stats.cpu, 100)}%; transition: width 0.5s;"></div>
                                         </div>
                                     </div>
 
@@ -17232,7 +17211,7 @@ input:focus, select:focus, textarea:focus {
                                             <span style="color: var(--primary); font-weight: 600;">${memoryUsedMB}MB / ${memoryLimitMB}MB (${memoryPercent}%)</span>
                                         </div>
                                         <div style="background: rgba(var(--jt-fg-rgb),0.1); border-radius: 10px; height: 8px; overflow: hidden;">
-                                            <div style="background: linear-gradient(90deg, #3b82f6, #60a5fa); height: 100%; width: ${Math.min(memoryPercent, 100)}%; transition: width 0.5s;"></div>
+                                            <div style="background: #3b82f6; height: 100%; width: ${Math.min(memoryPercent, 100)}%; transition: width 0.5s;"></div>
                                         </div>
                                     </div>
 
@@ -17242,7 +17221,7 @@ input:focus, select:focus, textarea:focus {
                                             <span style="color: var(--primary); font-weight: 600;">${diskUsedMB}MB / ${diskLimitMB}MB (${diskPercent}%)</span>
                                         </div>
                                         <div style="background: rgba(var(--jt-fg-rgb),0.1); border-radius: 10px; height: 8px; overflow: hidden;">
-                                            <div style="background: linear-gradient(90deg, #f59e0b, #fbbf24); height: 100%; width: ${Math.min(diskPercent, 100)}%; transition: width 0.5s;"></div>
+                                            <div style="background: #f59e0b; height: 100%; width: ${Math.min(diskPercent, 100)}%; transition: width 0.5s;"></div>
                                         </div>
                                     </div>
                                 ` : `
@@ -17774,7 +17753,7 @@ input:focus, select:focus, textarea:focus {
             let html = '<div style="position: relative;">';
             
             // Timeline line
-            html += '<div style="position: absolute; left: 30px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--primary), transparent);"></div>';
+            html += '<div style="position: absolute; left: 30px; top: 0; bottom: 0; width: 2px; background: var(--primary);"></div>';
             
             filteredEvents.forEach((event, index) => {
                 const stateInfo = getStateInfo(event.state);
@@ -20100,7 +20079,7 @@ input:focus, select:focus, textarea:focus {
                                 <div style="flex:1; min-width:200px;">
                                     <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
                                         <h3 style="color:var(--primary); font-size:1.2rem;">${attr.username}</h3>
-                                        ${isRootAdmin ? '<span style="background:linear-gradient(135deg,#ef4444,#dc2626); color:#fff; padding:0.2rem 0.5rem; border-radius:10px; font-size:0.7rem; font-weight:800;">ADMIN</span>' : ''}
+                                        ${isRootAdmin ? '<span style="background:#ef4444; color:#fff; padding:0.2rem 0.5rem; border-radius:10px; font-size:0.7rem; font-weight:800;">ADMIN</span>' : ''}
                                     </div>
                                     <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:0.5rem;"> ${attr.email}</p>
                                     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:0.75rem; margin-top:1rem;">
@@ -20163,7 +20142,7 @@ input:focus, select:focus, textarea:focus {
                             <div style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:0.25rem;">Username</div>
                             <div style="color:var(--primary); font-weight:600; display:flex; align-items:center; gap:0.5rem;">
                                 ${attr.username}
-                                ${isRootAdmin ? '<span style="background:linear-gradient(135deg,#ef4444,#dc2626); color:#fff; padding:0.2rem 0.5rem; border-radius:10px; font-size:0.7rem; font-weight:800;">ADMIN</span>' : ''}
+                                ${isRootAdmin ? '<span style="background:#ef4444; color:#fff; padding:0.2rem 0.5rem; border-radius:10px; font-size:0.7rem; font-weight:800;">ADMIN</span>' : ''}
                             </div>
                         </div>
                         <div>
@@ -20880,7 +20859,7 @@ input:focus, select:focus, textarea:focus {
                                     <span style="color:var(--primary);font-weight:700;font-size:0.85rem;">${Math.floor(totalMemory/1024)} GB (${totalMemory} MB)</span>
                                 </div>
                                 <div style="background:rgba(var(--jt-surface-rgb),0.5);height:8px;border-radius:4px;overflow:hidden;">
-                                    <div style="background:linear-gradient(90deg,var(--primary),var(--primary-dark));height:100%;width:100%;"></div>
+                                    <div style="background:var(--primary);height:100%;width:100%;"></div>
                                 </div>
                             </div>
                             <div>
@@ -20889,7 +20868,7 @@ input:focus, select:focus, textarea:focus {
                                     <span style="color:var(--primary);font-weight:700;font-size:0.85rem;">${Math.floor(totalDisk/1024)} GB (${totalDisk} MB)</span>
                                 </div>
                                 <div style="background:rgba(var(--jt-surface-rgb),0.5);height:8px;border-radius:4px;overflow:hidden;">
-                                    <div style="background:linear-gradient(90deg,var(--primary),var(--primary-dark));height:100%;width:100%;"></div>
+                                    <div style="background:var(--primary);height:100%;width:100%;"></div>
                                 </div>
                             </div>
                         </div>
@@ -21844,7 +21823,7 @@ input:focus, select:focus, textarea:focus {
 
             // Show countdown card in the UI while the terminal ticks
             msgEl.innerHTML = `
-                <div style="background:linear-gradient(135deg,${accentBg},rgba(var(--jt-surface-rgb),0.6));
+                <div style="background:${accentBg};
                              border:1.5px solid ${accentBdr};border-radius:20px;padding:2rem;
                              text-align:center;margin-top:1.25rem;">
                     <div style="width:44px;height:44px;border:3.5px solid rgba(16,185,129,0.2);border-top-color:${accentColor};border-radius:50%;animation:sslSpin 0.8s linear infinite;margin:0 auto 1rem;"></div>
@@ -21892,7 +21871,7 @@ input:focus, select:focus, textarea:focus {
 
             // Now swap card to screenshot-loading state
             msgEl.innerHTML = `
-                <div style="background:linear-gradient(135deg,${accentBg},rgba(var(--jt-surface-rgb),0.6));
+                <div style="background:${accentBg};
                              border:1.5px solid ${accentBdr};border-radius:20px;padding:2rem;
                              text-align:center;margin-top:1.25rem;">
                     <div style="width:44px;height:44px;border:3.5px solid rgba(16,185,129,0.2);border-top-color:${accentColor};border-radius:50%;animation:sslSpin 0.8s linear infinite;margin:0 auto 1rem;"></div>
@@ -21946,12 +21925,12 @@ input:focus, select:focus, textarea:focus {
 
             // Now render the full card
             msgEl.innerHTML = `
-                <div style="background:linear-gradient(135deg,${accentBg},rgba(var(--jt-surface-rgb),0.6));
+                <div style="background:${accentBg};
                              border:1.5px solid ${accentBdr};border-radius:20px;padding:1.25rem;
                              text-align:center;position:relative;overflow:hidden;
                              box-sizing:border-box;width:100%;margin-top:1.25rem;">
 
-                    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,${accentShim} 0%,transparent 68%);pointer-events:none;"></div>
+                    <div style="position:absolute;inset:0;background:${accentShim};pointer-events:none;"></div>
 
                     <div style="font-size:2.4rem;margin-bottom:0.4rem;"></div>
                     <h2 style="font-family:'Syne',sans-serif,sans-serif;font-size:1.3rem;font-weight:800;color:${accentColor};margin-bottom:0.25rem;">Congratulations!</h2>
@@ -21969,7 +21948,7 @@ input:focus, select:focus, textarea:focus {
                                   display:block;margin-bottom:0.6rem;line-height:1.5;">${finalUrl}</a>
                         <div style="display:flex;gap:0.4rem;justify-content:center;flex-wrap:wrap;">
                             ${isProxied
-                                ? `<span style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:0.22rem 0.65rem;border-radius:20px;font-size:0.7rem;font-weight:700;">SSL ACTIVE</span>
+                                ? `<span style="background:#10b981;color:#fff;padding:0.22rem 0.65rem;border-radius:20px;font-size:0.7rem;font-weight:700;">SSL ACTIVE</span>
                                    <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.35);padding:0.22rem 0.65rem;border-radius:20px;font-size:0.7rem;font-weight:700;">☁️ CLOUDFLARE</span>`
                                 : `<span style="background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);padding:0.22rem 0.65rem;border-radius:20px;font-size:0.7rem;font-weight:700;">⚠️ HTTP ONLY</span>
                                    <span style="background:rgba(245,158,11,0.1);color:#f59e0b;border:1px solid rgba(245,158,11,0.25);padding:0.22rem 0.65rem;border-radius:20px;font-size:0.7rem;font-weight:700;">🌐 DNS LIVE</span>`
@@ -22006,7 +21985,7 @@ input:focus, select:focus, textarea:focus {
 
                     <div style="display:flex;flex-direction:column;gap:0.5rem;">
                         <button onclick="window.open('${finalUrl}','_blank')"
-                            style="width:100%;padding:0.85rem;background:linear-gradient(135deg,${isProxied?'#10b981,#059669':'#f59e0b,#d97706'});border:none;color:#fff;border-radius:10px;cursor:pointer;font-weight:700;font-size:0.9rem;">
+                            style="width:100%;padding:0.85rem;background:${isProxied?'#10b981':'#f59e0b'};border:none;color:#fff;border-radius:10px;cursor:pointer;font-weight:700;font-size:0.9rem;">
                             🌐 Visit Site
                         </button>
                         <div style="display:flex;gap:0.5rem;">
@@ -22523,21 +22502,21 @@ input:focus, select:focus, textarea:focus {
                                     <div style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:0.25rem;">CPU Usage</div>
                                     <div style="color:var(--primary); font-weight:700;">${resources.resources.cpu_absolute.toFixed(2)}%</div>
                                     <div style="background:rgba(var(--jt-surface-rgb),0.5); height:6px; border-radius:3px; margin-top:0.5rem; overflow:hidden;">
-                                        <div style="background:linear-gradient(90deg, var(--primary), var(--primary-dark)); height:100%; width:${Math.min(resources.resources.cpu_absolute, 100)}%;"></div>
+                                        <div style="background:var(--primary); height:100%; width:${Math.min(resources.resources.cpu_absolute, 100)}%;"></div>
                                     </div>
                                 </div>
                                 <div style="padding:0.75rem; background:rgba(var(--jt-surface-rgb),0.5); border-radius:8px;">
                                     <div style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:0.25rem;">Memory Usage</div>
                                     <div style="color:var(--primary); font-weight:700;">${(resources.resources.memory_bytes / 1024 / 1024).toFixed(2)} MB</div>
                                     <div style="background:rgba(var(--jt-surface-rgb),0.5); height:6px; border-radius:3px; margin-top:0.5rem; overflow:hidden;">
-                                        <div style="background:linear-gradient(90deg, var(--primary), var(--primary-dark)); height:100%; width:${(resources.resources.memory_bytes / serverAttr.limits.memory / 1024 / 1024 * 100).toFixed(0)}%;"></div>
+                                        <div style="background:var(--primary); height:100%; width:${(resources.resources.memory_bytes / serverAttr.limits.memory / 1024 / 1024 * 100).toFixed(0)}%;"></div>
                                     </div>
                                 </div>
                                 <div style="padding:0.75rem; background:rgba(var(--jt-surface-rgb),0.5); border-radius:8px;">
                                     <div style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:0.25rem;">Disk Usage</div>
                                     <div style="color:var(--primary); font-weight:700;">${(resources.resources.disk_bytes / 1024 / 1024).toFixed(2)} MB</div>
                                     <div style="background:rgba(var(--jt-surface-rgb),0.5); height:6px; border-radius:3px; margin-top:0.5rem; overflow:hidden;">
-                                        <div style="background:linear-gradient(90deg, var(--primary), var(--primary-dark)); height:100%; width:${(resources.resources.disk_bytes / serverAttr.limits.disk / 1024 / 1024 * 100).toFixed(0)}%;"></div>
+                                        <div style="background:var(--primary); height:100%; width:${(resources.resources.disk_bytes / serverAttr.limits.disk / 1024 / 1024 * 100).toFixed(0)}%;"></div>
                                     </div>
                                 </div>
                                 <div style="padding:0.75rem; background:rgba(var(--jt-surface-rgb),0.5); border-radius:8px;">
@@ -24148,7 +24127,7 @@ input:focus, select:focus, textarea:focus {
                 <div style="background:var(--jt-bg);border:1px solid rgba(239,68,68,0.35);border-radius:20px;padding:2rem;max-width:420px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,0.5);">
 
                     <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
-                        <div style="width:44px;height:44px;background:linear-gradient(135deg,#ef4444,#dc2626);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">🗑️</div>
+                        <div style="width:44px;height:44px;background:#ef4444;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">🗑️</div>
                         <div>
                             <h3 style="color:#f87171;font-size:1.1rem;font-weight:700;margin-bottom:0.1rem;">Delete Server</h3>
                             <p style="color:var(--text-secondary);font-size:0.8rem;">This action is permanent and irreversible</p>
@@ -24183,7 +24162,7 @@ input:focus, select:focus, textarea:focus {
                             Cancel
                         </button>
                         <button id="_serverDeleteConfirmBtn" disabled
-                                style="flex:1;padding:0.8rem;background:linear-gradient(135deg,#ef4444,#dc2626);border:none;color:#fff;border-radius:10px;cursor:pointer;font-size:0.9rem;font-weight:700;opacity:0.45;transition:opacity 0.2s;">
+                                style="flex:1;padding:0.8rem;background:#ef4444;border:none;color:#fff;border-radius:10px;cursor:pointer;font-size:0.9rem;font-weight:700;opacity:0.45;transition:opacity 0.2s;">
                             🗑️ Delete Server
                         </button>
                     </div>
@@ -27050,7 +27029,7 @@ input:focus, select:focus, textarea:focus {
 
                     // Header
                     '<div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">' +
-                        '<div style="width:44px;height:44px;background:linear-gradient(135deg,#ef4444,#dc2626);' +
+                        '<div style="width:44px;height:44px;background:#ef4444;' +
                         'border-radius:12px;display:flex;align-items:center;justify-content:font-size:1.4rem;' +
                         'align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">🗑️</div>' +
                         '<div>' +
@@ -27110,7 +27089,7 @@ input:focus, select:focus, textarea:focus {
                         'style="flex:1;padding:0.8rem;background:rgba(148,163,184,0.08);border:1px solid rgba(148,163,184,0.2);' +
                         'color:var(--text-secondary);border-radius:10px;cursor:pointer;font-size:0.9rem;font-weight:600;">Cancel</button>' +
                         '<button id="_dmDeleteConfirmBtn" disabled onclick="_dmDeleteConfirm(\'' + subdomain + '\',\'' + (domainRecord.cfRecordId||'') + '\')" ' +
-                        'style="flex:1;padding:0.8rem;background:linear-gradient(135deg,#ef4444,#dc2626);border:none;' +
+                        'style="flex:1;padding:0.8rem;background:#ef4444;border:none;' +
                         'color:#fff;border-radius:10px;cursor:pointer;font-size:0.9rem;font-weight:700;' +
                         'opacity:0.45;transition:opacity 0.2s;" ' +
                         'onmouseenter="if(!this.disabled)this.style.opacity=\'1\'" ' +
@@ -27305,7 +27284,7 @@ input:focus, select:focus, textarea:focus {
             <!-- Header -->
             <div style="text-align:center;margin-bottom:1.5rem;">
                 <div style="font-size:2.8rem;margin-bottom:0.5rem;animation:sw-float 3s ease-in-out infinite;">🤖</div>
-                <h1 style="font-family:'Syne',sans-serif,sans-serif;font-size:clamp(1.3rem,5vw,1.8rem);font-weight:800;margin-bottom:0.3rem;background:linear-gradient(135deg,#25d366,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Social Media Bot Hosting</h1>
+                <h1 style="font-family:'Syne',sans-serif,sans-serif;font-size:clamp(1.3rem,5vw,1.8rem);font-weight:800;margin-bottom:0.3rem;background:#25d366;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Social Media Bot Hosting</h1>
                 <p style="color:var(--text-secondary);font-size:0.85rem;line-height:1.6;">Upload your bot ZIP and we deploy it to your server — no port forwarding needed.</p>
             </div>
 
@@ -27439,7 +27418,7 @@ input:focus, select:focus, textarea:focus {
                 <div id="botDeployMsg" style="min-height:0;"></div>
 
                 <button id="botDeployBtn" onclick="runBotDeployPipeline()"
-                    style="width:100%;padding:0.95rem;background:linear-gradient(135deg,#25d366,#128c7e);border:none;color:#fff;border-radius:11px;font-size:0.95rem;font-weight:700;cursor:pointer;">
+                    style="width:100%;padding:0.95rem;background:#25d366;border:none;color:#fff;border-radius:11px;font-size:0.95rem;font-weight:700;cursor:pointer;">
                     🤖 Deploy Bot
                 </button>
                 <p style="text-align:center;font-size:0.7rem;color:#64748b;margin-top:-0.35rem;">Upload → Extract → Start → Stream Logs</p>
@@ -27525,7 +27504,7 @@ input:focus, select:focus, textarea:focus {
             <div id="botSuccessNextSteps" style="font-size:0.8rem;color:var(--jt-text-muted);line-height:1.8;"></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:0.6rem;">
-            <button onclick="openBotLogs()" style="width:100%;padding:0.9rem;background:linear-gradient(135deg,#25d366,#128c7e);border:none;color:#fff;border-radius:12px;font-weight:700;font-size:0.95rem;cursor:pointer;">🖥️ View Live Logs</button>
+            <button onclick="openBotLogs()" style="width:100%;padding:0.9rem;background:#25d366;border:none;color:#fff;border-radius:12px;font-weight:700;font-size:0.95rem;cursor:pointer;">🖥️ View Live Logs</button>
             <button onclick="openBotHosting()" style="width:100%;padding:0.75rem;background:none;border:1px solid rgba(148,163,184,0.18);color:#64748b;border-radius:10px;cursor:pointer;font-size:0.85rem;">Deploy Another Bot →</button>
         </div>
     </div>
@@ -27545,8 +27524,8 @@ input:focus, select:focus, textarea:focus {
         <div style="max-width:520px;margin:0 auto;padding:1rem 1rem 3rem;">
 
             <div style="text-align:center;margin-bottom:1.5rem;">
-                <div style="font-size:0;display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;background:linear-gradient(135deg,#8b5cf6,#7c3aed);border-radius:22px;margin-bottom:0.75rem;animation:sw-float 3s ease-in-out infinite;box-shadow:0 8px 32px rgba(139,92,246,0.4);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:36px;height:36px;"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1" fill="white" stroke="none"/><circle cx="17" cy="11" r="1" fill="white" stroke="none"/><path d="M20 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z"/></svg></div>
-                <h1 style="font-family:'Syne',sans-serif,sans-serif;font-size:clamp(1.3rem,5vw,1.8rem);font-weight:800;margin-bottom:0.3rem;background:linear-gradient(135deg,#a78bfa,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Game Server Hosting</h1>
+                <div style="font-size:0;display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;background:#8b5cf6;border-radius:22px;margin-bottom:0.75rem;animation:sw-float 3s ease-in-out infinite;box-shadow:0 8px 32px rgba(139,92,246,0.4);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:36px;height:36px;"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1" fill="white" stroke="none"/><circle cx="17" cy="11" r="1" fill="white" stroke="none"/><path d="M20 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z"/></svg></div>
+                <h1 style="font-family:'Syne',sans-serif,sans-serif;font-size:clamp(1.3rem,5vw,1.8rem);font-weight:800;margin-bottom:0.3rem;background:#a78bfa;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Game Server Hosting</h1>
                 <p style="color:var(--text-secondary);font-size:0.85rem;line-height:1.6;">Upload your game server files and we deploy them automatically.</p>
             </div>
 
@@ -27689,7 +27668,7 @@ input:focus, select:focus, textarea:focus {
                 <div id="gameDeployMsg" style="min-height:0;"></div>
 
                 <button id="gameDeployBtn" onclick="runGameDeployPipeline()"
-                    style="width:100%;padding:0.95rem;background:linear-gradient(135deg,#7c3aed,#5b21b6);border:none;color:#fff;border-radius:11px;font-size:0.95rem;font-weight:700;cursor:pointer;">
+                    style="width:100%;padding:0.95rem;background:#7c3aed;border:none;color:#fff;border-radius:11px;font-size:0.95rem;font-weight:700;cursor:pointer;">
                     Deploy Game Server
                 </button>
                 <p style="text-align:center;font-size:0.7rem;color:#64748b;margin-top:-0.35rem;">Upload → Extract → Configure → Start</p>
@@ -27771,7 +27750,7 @@ input:focus, select:focus, textarea:focus {
             <div id="gameSuccessHowTo" style="font-size:0.8rem;color:var(--jt-text-muted);line-height:1.8;"></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:0.6rem;">
-            <button onclick="openGameLogs()" style="width:100%;padding:0.9rem;background:linear-gradient(135deg,#7c3aed,#5b21b6);border:none;color:#fff;border-radius:12px;font-weight:700;font-size:0.95rem;cursor:pointer;">🖥️ View Server Console</button>
+            <button onclick="openGameLogs()" style="width:100%;padding:0.9rem;background:#7c3aed;border:none;color:#fff;border-radius:12px;font-weight:700;font-size:0.95rem;cursor:pointer;">🖥️ View Server Console</button>
             <button onclick="openGameHosting()" style="width:100%;padding:0.75rem;background:none;border:1px solid rgba(148,163,184,0.18);color:#64748b;border-radius:10px;cursor:pointer;font-size:0.85rem;">Deploy Another Server →</button>
         </div>
     </div>
@@ -27920,7 +27899,7 @@ function _buildAutoFillModal(prefix) {
         return '<div onclick="_autoFillSelect(\'' + prefix + '\',\'' + id + '\',\'' + name.replace(/'/g, '') + '\')" '
             + 'style="display:flex;align-items:center;gap:0.75rem;padding:0.85rem 1rem;border-radius:10px;cursor:pointer;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);margin-bottom:0.5rem;transition:all 0.2s;" '
             + 'onmouseover="this.style.background=\'rgba(16,185,129,0.14)\'" onmouseout="this.style.background=\'rgba(16,185,129,0.06)\'">'
-            + '<div style="width:36px;height:36px;background:linear-gradient(135deg,#10b981,#059669);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">🖥️</div>'
+            + '<div style="width:36px;height:36px;background:#10b981;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">🖥️</div>'
             + '<div><div style="font-size:0.85rem;font-weight:600;color:var(--jt-text);">' + name + '</div>'
             + '<div style="font-family:monospace;font-size:0.72rem;color:#10b981;">' + id + '</div></div></div>';
     }).join('');
@@ -28633,10 +28612,10 @@ document.addEventListener('_userLoggedIn', function() {
 <!-- ═══════════════════════ ZIP HISTORY PAGES ════════════════════════════ -->
 
 <!-- ZIP History Landing Page -->
-<div id="zipHistoryLandingPage" class="page" style="background:linear-gradient(160deg,var(--jt-deep) 0%,var(--jt-bg) 50%,var(--jt-deep) 100%);overflow-y:auto;min-height:100vh;position:relative;">
+<div id="zipHistoryLandingPage" class="page" style="background:var(--jt-deep);overflow-y:auto;min-height:100vh;position:relative;">
   <!-- Animated background orbs -->
-  <div style="position:fixed;top:-80px;left:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(16,185,129,0.12),transparent 70%);border-radius:50%;pointer-events:none;z-index:0;animation:floatOrb 18s ease-in-out infinite;"></div>
-  <div style="position:fixed;bottom:-60px;right:-60px;width:260px;height:260px;background:radial-gradient(circle,rgba(139,92,246,0.1),transparent 70%);border-radius:50%;pointer-events:none;z-index:0;animation:floatOrb 22s ease-in-out infinite reverse;"></div>
+  <div style="position:fixed;top:-80px;left:-80px;width:300px;height:300px;background:rgba(16,185,129,0.12);border-radius:50%;pointer-events:none;z-index:0;animation:floatOrb 18s ease-in-out infinite;"></div>
+  <div style="position:fixed;bottom:-60px;right:-60px;width:260px;height:260px;background:rgba(139,92,246,0.1);border-radius:50%;pointer-events:none;z-index:0;animation:floatOrb 22s ease-in-out infinite reverse;"></div>
   <!-- Sticky top bar -->
   <div style="position:sticky;top:0;z-index:50;background:rgba(var(--jt-deep-rgb),0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(16,185,129,0.12);padding:0.75rem 1.2rem;display:flex;align-items:center;justify-content:space-between;">
     <div style="display:flex;align-items:center;gap:0.75rem;">
@@ -28652,24 +28631,24 @@ document.addEventListener('_userLoggedIn', function() {
     <div style="text-align:center;margin-bottom:3rem;">
       <!-- Icon cluster -->
       <div style="position:relative;display:inline-block;margin-bottom:1.5rem;">
-        <div style="width:88px;height:88px;margin:0 auto;background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(16,185,129,0.05));border:2px solid rgba(16,185,129,0.3);border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(16,185,129,0.2),0 20px 40px rgba(0,0,0,0.4);">
+        <div style="width:88px;height:88px;margin:0 auto;background:rgba(16,185,129,0.2);border:2px solid rgba(16,185,129,0.3);border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(16,185,129,0.2),0 20px 40px rgba(0,0,0,0.4);">
           <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
         </div>
         <!-- floating mini badges -->
         <div style="position:absolute;top:-8px;right:-12px;background:#10b981;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:900;color:#fff;box-shadow:0 4px 12px rgba(16,185,129,0.5);">ZIP</div>
       </div>
-      <h1 style="font-family:'Syne',sans-serif,sans-serif;font-size:clamp(1.8rem,5vw,2.4rem);font-weight:900;color:var(--jt-text);margin:0 0 0.6rem;letter-spacing:-0.03em;line-height:1.15;">Your Deployment<br><span style="background:linear-gradient(135deg,#10b981,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Archive</span></h1>
+      <h1 style="font-family:'Syne',sans-serif,sans-serif;font-size:clamp(1.8rem,5vw,2.4rem);font-weight:900;color:var(--jt-text);margin:0 0 0.6rem;letter-spacing:-0.03em;line-height:1.15;">Your Deployment<br><span style="background:#10b981;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Archive</span></h1>
       <p style="color:#64748b;font-size:0.92rem;margin:0;line-height:1.6;">Every ZIP you've ever deployed — organised by hosting type.<br>Search, sort, and re-download anytime.</p>
     </div>
     <!-- Category cards -->
     <div style="display:flex;flex-direction:column;gap:1.1rem;">
 
       <!-- Website Hosting -->
-      <div onclick="openZipHistorySite()" style="position:relative;display:flex;align-items:center;gap:1.25rem;padding:1.4rem 1.5rem;background:linear-gradient(135deg,rgba(16,185,129,0.09) 0%,rgba(5,150,105,0.04) 100%);border:1.5px solid rgba(16,185,129,0.22);border-radius:20px;cursor:pointer;transition:all 0.28s;overflow:hidden;"
-        onmouseover="this.style.borderColor='rgba(16,185,129,0.6)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(16,185,129,0.18)';this.style.background='linear-gradient(135deg,rgba(16,185,129,0.14) 0%,rgba(5,150,105,0.06) 100%)'"
-        onmouseout="this.style.borderColor='rgba(16,185,129,0.22)';this.style.transform='';this.style.boxShadow='';this.style.background='linear-gradient(135deg,rgba(16,185,129,0.09) 0%,rgba(5,150,105,0.04) 100%)'">
-        <div style="position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:radial-gradient(circle,rgba(16,185,129,0.08),transparent 70%);border-radius:50%;pointer-events:none;"></div>
-        <div style="width:56px;height:56px;background:linear-gradient(135deg,#10b981,#059669);border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 20px rgba(16,185,129,0.35);">
+      <div onclick="openZipHistorySite()" style="position:relative;display:flex;align-items:center;gap:1.25rem;padding:1.4rem 1.5rem;background:rgba(16,185,129,0.09);border:1.5px solid rgba(16,185,129,0.22);border-radius:20px;cursor:pointer;transition:all 0.28s;overflow:hidden;"
+        onmouseover="this.style.borderColor='rgba(16,185,129,0.6)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(16,185,129,0.18)';this.style.background='rgba(16,185,129,0.14)'"
+        onmouseout="this.style.borderColor='rgba(16,185,129,0.22)';this.style.transform='';this.style.boxShadow='';this.style.background='rgba(16,185,129,0.09)'">
+        <div style="position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:rgba(16,185,129,0.08);border-radius:50%;pointer-events:none;"></div>
+        <div style="width:56px;height:56px;background:#10b981;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 20px rgba(16,185,129,0.35);">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
         </div>
         <div style="flex:1;min-width:0;">
@@ -28685,11 +28664,11 @@ document.addEventListener('_userLoggedIn', function() {
       </div>
 
       <!-- Social Media Bots -->
-      <div onclick="openZipHistoryBot()" style="position:relative;display:flex;align-items:center;gap:1.25rem;padding:1.4rem 1.5rem;background:linear-gradient(135deg,rgba(37,211,102,0.09) 0%,rgba(18,140,126,0.04) 100%);border:1.5px solid rgba(37,211,102,0.22);border-radius:20px;cursor:pointer;transition:all 0.28s;overflow:hidden;"
-        onmouseover="this.style.borderColor='rgba(37,211,102,0.6)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(37,211,102,0.18)';this.style.background='linear-gradient(135deg,rgba(37,211,102,0.14) 0%,rgba(18,140,126,0.06) 100%)'"
-        onmouseout="this.style.borderColor='rgba(37,211,102,0.22)';this.style.transform='';this.style.boxShadow='';this.style.background='linear-gradient(135deg,rgba(37,211,102,0.09) 0%,rgba(18,140,126,0.04) 100%)'">
-        <div style="position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:radial-gradient(circle,rgba(37,211,102,0.08),transparent 70%);border-radius:50%;pointer-events:none;"></div>
-        <div style="width:56px;height:56px;background:linear-gradient(135deg,#25d366,#128c7e);border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 20px rgba(37,211,102,0.35);">
+      <div onclick="openZipHistoryBot()" style="position:relative;display:flex;align-items:center;gap:1.25rem;padding:1.4rem 1.5rem;background:rgba(37,211,102,0.09);border:1.5px solid rgba(37,211,102,0.22);border-radius:20px;cursor:pointer;transition:all 0.28s;overflow:hidden;"
+        onmouseover="this.style.borderColor='rgba(37,211,102,0.6)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(37,211,102,0.18)';this.style.background='rgba(37,211,102,0.14)'"
+        onmouseout="this.style.borderColor='rgba(37,211,102,0.22)';this.style.transform='';this.style.boxShadow='';this.style.background='rgba(37,211,102,0.09)'">
+        <div style="position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:rgba(37,211,102,0.08);border-radius:50%;pointer-events:none;"></div>
+        <div style="width:56px;height:56px;background:#25d366;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 20px rgba(37,211,102,0.35);">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
         </div>
         <div style="flex:1;min-width:0;">
@@ -28705,11 +28684,11 @@ document.addEventListener('_userLoggedIn', function() {
       </div>
 
       <!-- Game Servers -->
-      <div onclick="openZipHistoryGame()" style="position:relative;display:flex;align-items:center;gap:1.25rem;padding:1.4rem 1.5rem;background:linear-gradient(135deg,rgba(139,92,246,0.09) 0%,rgba(109,40,217,0.04) 100%);border:1.5px solid rgba(139,92,246,0.22);border-radius:20px;cursor:pointer;transition:all 0.28s;overflow:hidden;"
-        onmouseover="this.style.borderColor='rgba(139,92,246,0.6)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(139,92,246,0.18)';this.style.background='linear-gradient(135deg,rgba(139,92,246,0.14) 0%,rgba(109,40,217,0.06) 100%)'"
-        onmouseout="this.style.borderColor='rgba(139,92,246,0.22)';this.style.transform='';this.style.boxShadow='';this.style.background='linear-gradient(135deg,rgba(139,92,246,0.09) 0%,rgba(109,40,217,0.04) 100%)'">
-        <div style="position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:radial-gradient(circle,rgba(139,92,246,0.08),transparent 70%);border-radius:50%;pointer-events:none;"></div>
-        <div style="width:56px;height:56px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 20px rgba(139,92,246,0.35);">
+      <div onclick="openZipHistoryGame()" style="position:relative;display:flex;align-items:center;gap:1.25rem;padding:1.4rem 1.5rem;background:rgba(139,92,246,0.09);border:1.5px solid rgba(139,92,246,0.22);border-radius:20px;cursor:pointer;transition:all 0.28s;overflow:hidden;"
+        onmouseover="this.style.borderColor='rgba(139,92,246,0.6)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(139,92,246,0.18)';this.style.background='rgba(139,92,246,0.14)'"
+        onmouseout="this.style.borderColor='rgba(139,92,246,0.22)';this.style.transform='';this.style.boxShadow='';this.style.background='rgba(139,92,246,0.09)'">
+        <div style="position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:rgba(139,92,246,0.08);border-radius:50%;pointer-events:none;"></div>
+        <div style="width:56px;height:56px;background:#8b5cf6;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 20px rgba(139,92,246,0.35);">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="6" y1="12" x2="18" y2="12"/><line x1="12" y1="6" x2="12" y2="18"/><rect x="2" y="2" width="20" height="20" rx="4"/></svg>
         </div>
         <div style="flex:1;min-width:0;">
@@ -28732,12 +28711,12 @@ document.addEventListener('_userLoggedIn', function() {
 </div>
 
 <!-- ZIP History: Site Page -->
-<div id="zipHistorySitePage" class="page" style="background:linear-gradient(160deg,var(--jt-deep) 0%,var(--jt-bg) 60%,var(--jt-deep) 100%);overflow-y:auto;min-height:100vh;">
+<div id="zipHistorySitePage" class="page" style="background:var(--jt-deep);overflow-y:auto;min-height:100vh;">
   <!-- Top bar -->
   <div style="position:sticky;top:0;z-index:50;background:rgba(var(--jt-deep-rgb),0.88);backdrop-filter:blur(20px);border-bottom:1px solid rgba(16,185,129,0.18);padding:0.75rem 1.2rem;">
     <div style="display:flex;align-items:center;gap:0.75rem;max-width:700px;margin:0 auto;">
       <button onclick="openZipHistory()" style="background:rgba(148,163,184,0.07);border:1px solid rgba(148,163,184,0.18);color:var(--jt-text-muted);border-radius:8px;padding:0.35rem 0.85rem;font-size:0.73rem;cursor:pointer;font-weight:700;letter-spacing:0.03em;" onmouseover="this.style.background='rgba(148,163,184,0.14)';this.style.color='#f1f5f9'" onmouseout="this.style.background='rgba(148,163,184,0.07)';this.style.color='#94a3b8'"><svg style="width:16px;height:16px;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back to Dashboard</button>
-      <div style="width:34px;height:34px;background:linear-gradient(135deg,#10b981,#059669);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(16,185,129,0.4);">
+      <div style="width:34px;height:34px;background:#10b981;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(16,185,129,0.4);">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
       </div>
       <div>
@@ -28765,11 +28744,11 @@ document.addEventListener('_userLoggedIn', function() {
 </div>
 
 <!-- ZIP History: Bot Page -->
-<div id="zipHistoryBotPage" class="page" style="background:linear-gradient(160deg,var(--jt-deep) 0%,var(--jt-bg) 60%,var(--jt-deep) 100%);overflow-y:auto;min-height:100vh;">
+<div id="zipHistoryBotPage" class="page" style="background:var(--jt-deep);overflow-y:auto;min-height:100vh;">
   <div style="position:sticky;top:0;z-index:50;background:rgba(var(--jt-deep-rgb),0.88);backdrop-filter:blur(20px);border-bottom:1px solid rgba(37,211,102,0.18);padding:0.75rem 1.2rem;">
     <div style="display:flex;align-items:center;gap:0.75rem;max-width:700px;margin:0 auto;">
       <button onclick="openZipHistory()" style="background:rgba(148,163,184,0.07);border:1px solid rgba(148,163,184,0.18);color:var(--jt-text-muted);border-radius:8px;padding:0.35rem 0.85rem;font-size:0.73rem;cursor:pointer;font-weight:700;letter-spacing:0.03em;" onmouseover="this.style.background='rgba(148,163,184,0.14)';this.style.color='#f1f5f9'" onmouseout="this.style.background='rgba(148,163,184,0.07)';this.style.color='#94a3b8'"><svg style="width:16px;height:16px;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back to Dashboard</button>
-      <div style="width:34px;height:34px;background:linear-gradient(135deg,#25d366,#128c7e);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(37,211,102,0.4);">
+      <div style="width:34px;height:34px;background:#25d366;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(37,211,102,0.4);">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
       </div>
       <div>
@@ -28796,11 +28775,11 @@ document.addEventListener('_userLoggedIn', function() {
 </div>
 
 <!-- ZIP History: Game Page -->
-<div id="zipHistoryGamePage" class="page" style="background:linear-gradient(160deg,var(--jt-deep) 0%,var(--jt-bg) 60%,var(--jt-deep) 100%);overflow-y:auto;min-height:100vh;">
+<div id="zipHistoryGamePage" class="page" style="background:var(--jt-deep);overflow-y:auto;min-height:100vh;">
   <div style="position:sticky;top:0;z-index:50;background:rgba(var(--jt-deep-rgb),0.88);backdrop-filter:blur(20px);border-bottom:1px solid rgba(139,92,246,0.18);padding:0.75rem 1.2rem;">
     <div style="display:flex;align-items:center;gap:0.75rem;max-width:700px;margin:0 auto;">
       <button onclick="openZipHistory()" style="background:rgba(148,163,184,0.07);border:1px solid rgba(148,163,184,0.18);color:var(--jt-text-muted);border-radius:8px;padding:0.35rem 0.85rem;font-size:0.73rem;cursor:pointer;font-weight:700;letter-spacing:0.03em;" onmouseover="this.style.background='rgba(148,163,184,0.14)';this.style.color='#f1f5f9'" onmouseout="this.style.background='rgba(148,163,184,0.07)';this.style.color='#94a3b8'"><svg style="width:16px;height:16px;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back to Dashboard</button>
-      <div style="width:34px;height:34px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(139,92,246,0.4);">
+      <div style="width:34px;height:34px;background:#8b5cf6;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(139,92,246,0.4);">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="6" y1="12" x2="18" y2="12"/><line x1="12" y1="6" x2="12" y2="18"/><rect x="2" y="2" width="20" height="20" rx="4"/></svg>
       </div>
       <div>
@@ -28838,7 +28817,7 @@ var _ZH_ICONS = {
   apache:  { svg: '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="14" fill="#D22128"/><path d="M9 22l7-14 7 14h-3.5l-3.5-7-3.5 7H9z" fill="white"/></svg>', color:'#D22128', label:'Apache' },
   // Bot hosting
   whatsapp:{ svg: '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="14" fill="#25D366"/><path d="M22 10.2A8.5 8.5 0 007.8 20.5L7 25l4.6-.8A8.5 8.5 0 0022 10.2zM16 23a6.9 6.9 0 01-3.5-.95l-.25-.15-2.7.5.5-2.65-.17-.27A6.9 6.9 0 1116 23zm3.8-5.15c-.2-.1-1.2-.6-1.4-.67-.18-.07-.32-.1-.45.1-.13.2-.52.67-.64.8-.12.14-.24.15-.44.05a5.5 5.5 0 01-2.7-2.35c-.2-.35.2-.33.58-1.1.07-.13.03-.25-.02-.35-.05-.1-.45-1.1-.62-1.5-.16-.38-.33-.33-.45-.34l-.38-.01c-.13 0-.35.05-.53.25-.18.2-.7.68-.7 1.67s.72 1.94.82 2.07c.1.14 1.4 2.15 3.42 3.02 1.27.55 1.77.6 2.4.5.39-.06 1.2-.49 1.37-.96.17-.47.17-.87.12-.95-.05-.08-.18-.12-.38-.21z" fill="white"/></svg>', color:'#25D366', label:'WhatsApp' },
-  telegram:{ svg: '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="14" fill="url(#tg)"/><path d="M22.99 10.21c.13-.81-.64-1.44-1.36-1.13L7.36 15.34c-.51.23-.48 1.01.05 1.18l2.94.94c.56.18 1.17.09 1.66-.26l6.63-4.58c.2-.14.41.13.24.29l-4.77 4.82c-.46.47-.37 1.28.18 1.63l5.34 3.35c.6.38 1.37.01 1.48-.74l1.88-11.76z" fill="white"/><defs><linearGradient id="tg" x1="16" y1="2" x2="16" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#37BBFE"/><stop offset="1" stop-color="#007DBB"/></linearGradient></defs></svg>', color:'#37BBFE', label:'Telegram' },
+  telegram:{ svg: '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="14" fill="#2AABEE"/><path d="M22.99 10.21c.13-.81-.64-1.44-1.36-1.13L7.36 15.34c-.51.23-.48 1.01.05 1.18l2.94.94c.56.18 1.17.09 1.66-.26l6.63-4.58c.2-.14.41.13.24.29l-4.77 4.82c-.46.47-.37 1.28.18 1.63l5.34 3.35c.6.38 1.37.01 1.48-.74l1.88-11.76z" fill="white"/><defs><linearGradient id="tg" x1="16" y1="2" x2="16" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#37BBFE"/><stop offset="1" stop-color="#007DBB"/></linearGradient></defs></svg>', color:'#37BBFE', label:'Telegram' },
   discord: { svg: '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="14" fill="#5865F2"/><path d="M21.2 9.6a13.9 13.9 0 00-3.4-.73c-.15.27-.32.64-.44.93a12.9 12.9 0 00-3.88 0 10.2 10.2 0 00-.44-.93 13.8 13.8 0 00-3.42.74A14.5 14.5 0 007.5 20.2c1.95 1.43 3.85 2.3 5.72 2.88a10.5 10.5 0 00.91-1.49 9 9 0 01-1.43-.69l.34-.27a9.9 9.9 0 008.92 0l.34.27c-.45.27-.93.5-1.43.69.26.53.56 1.03.91 1.49 1.87-.58 3.77-1.45 5.72-2.88a14.4 14.4 0 00-3.2-10.6zm-8.88 8.4c-.84 0-1.53-.77-1.53-1.72s.67-1.72 1.53-1.72c.85 0 1.55.77 1.54 1.72 0 .95-.68 1.72-1.54 1.72zm5.68 0c-.84 0-1.53-.77-1.53-1.72s.67-1.72 1.53-1.72c.85 0 1.55.77 1.54 1.72 0 .95-.67 1.72-1.54 1.72z" fill="white"/></svg>', color:'#5865F2', label:'Discord' },
   // Game hosting
   minecraft:{ svg: '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="8" fill="#4CAF50"/><rect x="8" y="8" width="16" height="16" fill="#8BC34A"/><rect x="10" y="10" width="5" height="5" fill="#4CAF50"/><rect x="17" y="10" width="5" height="5" fill="#4CAF50"/><rect x="13" y="14" width="6" height="3" fill="#4CAF50"/><rect x="10" y="17" width="5" height="5" fill="#4CAF50"/><rect x="17" y="17" width="5" height="5" fill="#4CAF50"/></svg>', color:'#4CAF50', label:'Minecraft' },
@@ -29001,7 +28980,7 @@ function _zhRender(category, entries) {
 
     // subtle glow strip left
     var strip = document.createElement('div');
-    strip.style.cssText = 'position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,rgba('+accentR+',0.7),rgba('+accentR+',0.1));border-radius:3px 0 0 3px;';
+    strip.style.cssText = 'position:absolute;left:0;top:0;bottom:0;width:3px;background:rgba('+accentR+',0.7);border-radius:3px 0 0 3px;';
     card.appendChild(strip);
 
     // Icon
@@ -29223,18 +29202,18 @@ a{text-decoration:none;color:inherit}
 #screen-noconn{display:none;text-align:center;padding:4rem 1rem 3rem}
 .nc-blob{
   width:100px;height:100px;margin:0 auto 1.5rem;border-radius:28px;
-  background:linear-gradient(135deg,rgba(110,231,183,.1),rgba(52,211,153,.04));
+  background:rgba(110,231,183,.1);
   border:1.5px dashed rgba(110,231,183,.28);
   display:flex;align-items:center;justify-content:center;
   animation:float 4.5s ease-in-out infinite;
 }
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-#screen-noconn h2{font-size:1.45rem;font-weight:800;margin-bottom:.5rem;background:linear-gradient(135deg,var(--brand),#a5f3fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#screen-noconn h2{font-size:1.45rem;font-weight:800;margin-bottom:.5rem;background:var(--brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 #screen-noconn p{color:var(--muted);font-size:.9rem;line-height:1.7;max-width:340px;margin:0 auto 2rem}
 .connect-btn{
   display:inline-flex;align-items:center;gap:.75rem;
   padding:1rem 2rem;border-radius:14px;cursor:pointer;font-weight:700;font-size:.95rem;
-  background:linear-gradient(135deg,rgba(110,231,183,.13),rgba(52,211,153,.07));
+  background:rgba(110,231,183,.13);
   border:2px solid rgba(110,231,183,.38);color:var(--text);
   transition:all .22s;animation:pulse-ring 2.5s infinite;
 }
@@ -29254,7 +29233,7 @@ a{text-decoration:none;color:inherit}
 .load-msg{color:var(--muted);font-size:.85rem;font-family:monospace;animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
 .skels{display:flex;flex-direction:column;gap:.7rem;margin-top:2rem}
-.skel{height:92px;border-radius:14px;background:linear-gradient(90deg,rgba(17,34,64,.9) 25%,rgba(30,58,100,.5) 50%,rgba(17,34,64,.9) 75%);background-size:600px 100%;animation:shimmer 1.5s ease-in-out infinite}
+.skel{height:92px;border-radius:14px;background:rgba(17,34,64,.9);background-size:600px 100%;animation:shimmer 1.5s ease-in-out infinite}
 @keyframes shimmer{0%{background-position:-600px 0}100%{background-position:600px 0}}
 
 /* ─── STATE: CONNECTED ──────────────────────────────────────────── */
@@ -29264,7 +29243,7 @@ a{text-decoration:none;color:inherit}
 .user-card{
   display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
   padding:1rem 1.2rem;margin:1.5rem 0 1.25rem;
-  background:linear-gradient(135deg,rgba(110,231,183,.08),rgba(52,211,153,.03));
+  background:rgba(110,231,183,.08);
   border:1px solid var(--border2);border-radius:18px;
   animation:fadein .35s ease;
 }
@@ -29351,13 +29330,13 @@ a{text-decoration:none;color:inherit}
 }
 .repo-card::before{
   content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent,rgba(110,231,183,.55),transparent);
+  background:transparent;
   opacity:0;transition:opacity .22s;
 }
 .repo-card:hover{border-color:rgba(110,231,183,.28);background:#112240;transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.35)}
 .repo-card:hover::before{opacity:1}
 .repo-card.priv{border-color:rgba(129,140,248,.1)}
-.repo-card.priv::before{background:linear-gradient(90deg,transparent,rgba(129,140,248,.5),transparent)}
+.repo-card.priv::before{background:transparent}
 .repo-card.priv:hover{border-color:rgba(129,140,248,.3)}
 
 .repo-ico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -29379,7 +29358,7 @@ a{text-decoration:none;color:inherit}
 .up-btn{
   display:flex;align-items:center;gap:.4rem;align-self:center;flex-shrink:0;
   padding:.55rem .95rem;border-radius:10px;border:none;cursor:pointer;
-  background:linear-gradient(135deg,var(--brand2),var(--brand3));
+  background:var(--brand2);
   color:#fff;font-size:.75rem;font-weight:700;white-space:nowrap;
   transition:all .2s;box-shadow:0 2px 10px rgba(52,211,153,.28);
 }
@@ -29408,7 +29387,7 @@ a{text-decoration:none;color:inherit}
   border-radius:13px;margin-bottom:1.25rem;
 }
 .modal-repo-ico{
-  width:40px;height:40px;background:linear-gradient(135deg,#112240,#0d1a2e);
+  width:40px;height:40px;background:#112240;
   border:1px solid rgba(110,231,183,.25);border-radius:10px;
   display:flex;align-items:center;justify-content:center;flex-shrink:0;
 }
@@ -29588,17 +29567,17 @@ a{text-decoration:none;color:inherit}
     <h3 class="modal-h">Where to deploy?</h3>
     <p class="modal-sub">Choose a hosting type — we'll download your repo and pre-load it.</p>
     <div class="dest-row" onclick="deployTo('site')">
-      <div class="dest-ico" style="background:linear-gradient(135deg,rgba(110,231,183,.15),rgba(52,211,153,.07))"></div>
+      <div class="dest-ico" style="background:rgba(110,231,183,.15)"></div>
       <div style="flex:1"><div style="font-size:.88rem;font-weight:700;color:var(--text)">Site Hosting</div><div style="font-size:.72rem;color:var(--muted);margin-top:.1rem">Deploy as a website with subdomain + DNS</div></div>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
     </div>
     <div class="dest-row" onclick="deployTo('bot')">
-      <div class="dest-ico" style="background:linear-gradient(135deg,rgba(52,211,153,.12),rgba(16,185,129,.06))">🤖</div>
+      <div class="dest-ico" style="background:rgba(52,211,153,.12)">🤖</div>
       <div style="flex:1"><div style="font-size:.88rem;font-weight:700;color:var(--text)">Bot Hosting</div><div style="font-size:.72rem;color:var(--muted);margin-top:.1rem">WhatsApp / Telegram / Discord bots</div></div>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
     </div>
     <div class="dest-row" onclick="deployTo('game')">
-      <div class="dest-ico" style="background:linear-gradient(135deg,rgba(129,140,248,.15),rgba(99,102,241,.07))"></div>
+      <div class="dest-ico" style="background:rgba(129,140,248,.15)"></div>
       <div style="flex:1"><div style="font-size:.88rem;font-weight:700;color:var(--text)">Game Hosting</div><div style="font-size:.72rem;color:var(--muted);margin-top:.1rem">Minecraft, Rust, CS2 and more</div></div>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
     </div>
@@ -29954,7 +29933,7 @@ function _repoShowSslModal(info){
   overlay.innerHTML = `
     <div style="background:var(--jt-bg);border:1px solid rgba(148,163,184,0.18);border-radius:22px;padding:1.75rem 1.5rem;max-width:360px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,0.7);">
       <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:1.25rem;">
-        <div style="width:34px;height:34px;background:linear-gradient(135deg,#10b981,#059669);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;"><svg style='width:18px;height:18px;color:#10b981;' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" ><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+        <div style="width:34px;height:34px;background:#10b981;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;"><svg style='width:18px;height:18px;color:#10b981;' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" ><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
         <div>
           <div style="font-size:0.85rem;font-weight:800;color:var(--jt-text);letter-spacing:0.02em;">Choose Deployment Mode</div>
           <div style="font-size:0.68rem;color:#64748b;margin-top:0.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px;">${info.full_name}</div>
@@ -29966,7 +29945,7 @@ function _repoShowSslModal(info){
            style="display:flex;align-items:center;gap:0.85rem;padding:1rem 1.1rem;background:rgba(16,185,129,0.08);border:1.5px solid rgba(16,185,129,0.25);border-radius:14px;cursor:pointer;margin-bottom:0.7rem;transition:all 0.2s;"
            onmouseover="this.style.borderColor='rgba(16,185,129,0.5)';this.style.background='rgba(16,185,129,0.14)'"
            onmouseout="this.style.borderColor='rgba(16,185,129,0.25)';this.style.background='rgba(16,185,129,0.08)'">
-        <div style="width:38px;height:38px;background:linear-gradient(135deg,#10b981,#059669);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;"><svg style='width:20px;height:20px;color:#10b981;' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" ><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div style="width:38px;height:38px;background:#10b981;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;"><svg style='width:20px;height:20px;color:#10b981;' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" ><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
         <div style="flex:1;">
           <div style="font-size:0.85rem;font-weight:700;color:var(--jt-text);">Quick Domain</div>
           <div style="font-size:0.7rem;color:#64748b;margin-top:0.15rem;">Instant subdomain · Free SSL on CF ports</div>
@@ -29979,7 +29958,7 @@ function _repoShowSslModal(info){
            style="display:flex;align-items:center;gap:0.85rem;padding:1rem 1.1rem;background:rgba(139,92,246,0.08);border:1.5px solid rgba(139,92,246,0.25);border-radius:14px;cursor:pointer;margin-bottom:1.1rem;transition:all 0.2s;"
            onmouseover="this.style.borderColor='rgba(139,92,246,0.5)';this.style.background='rgba(139,92,246,0.14)'"
            onmouseout="this.style.borderColor='rgba(139,92,246,0.25)';this.style.background='rgba(139,92,246,0.08)'">
-        <div style="width:38px;height:38px;background:linear-gradient(135deg,#8b5cf6,#7c3aed);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;"><svg style='width:20px;height:20px;color:#8b5cf6;' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" ><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div style="width:38px;height:38px;background:#8b5cf6;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;"><svg style='width:20px;height:20px;color:#8b5cf6;' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" ><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
         <div style="flex:1;">
           <div style="font-size:0.85rem;font-weight:700;color:var(--jt-text);">SSL on Any Port</div>
           <div style="font-size:0.7rem;color:#64748b;margin-top:0.15rem;">Cloudflare Tunnel · HTTPS on every port</div>
@@ -30515,9 +30494,7 @@ function routeFile(dest, file, info){
         var ctx = canvas.getContext('2d');
 
         // Gradient fill
-        var grad = ctx.createLinearGradient(0, 0, 0, 70);
-        grad.addColorStop(0, gradColor);
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        var grad = gradColor; // solid fill (no gradients)
 
         return new Chart(ctx, {
             type: 'line',
@@ -31708,7 +31685,7 @@ function _ensurePlanModal() {
       +        'justify-content:center;font-size:1.5rem;"></div>'
       +   '<h2 id="pmTitle" style="margin:0 0 0.3rem;color:var(--jt-text);font-size:1.2rem;font-weight:800;text-align:center;"></h2>'
       +   '<p id="pmPrice" style="margin:0 0 1.1rem;text-align:center;font-size:1.45rem;font-weight:900;'
-      +       'background:linear-gradient(135deg,#10b981,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;"></p>'
+      +       'background:#10b981;-webkit-background-clip:text;-webkit-text-fill-color:transparent;"></p>'
 
       // ── Email section — toggles between display and input ──
       +   '<div id="pmEmailSection" style="background:rgba(var(--jt-surface-rgb),0.9);border:1px solid rgba(148,163,184,0.09);border-radius:10px;'
@@ -31807,7 +31784,7 @@ function initPlanPayment(plan) {
     var PLANS = {
         pro: {
             name: 'Pro Plan', price: '₵55 / month',
-            btnColor: 'linear-gradient(135deg,#7c3aed,#5b21b6)',
+            btnColor: '#7c3aed',
             icon: '🚀',
             features: [
                 'Unlimited Tickets',
@@ -31820,7 +31797,7 @@ function initPlanPayment(plan) {
         },
         custom: {
             name: 'Custom Plan', price: '₵90 / month',
-            btnColor: 'linear-gradient(135deg,#d97706,#b45309)',
+            btnColor: '#d97706',
             icon: '⚡',
             features: [
                 'Everything in Pro',
@@ -31992,7 +31969,7 @@ function applyPendingPlanUpgrade() {
     setTimeout(function() {
         var banner = document.createElement('div');
         banner.style.cssText = 'position:fixed;top:1.2rem;left:50%;transform:translateX(-50%);z-index:9999;'
-            + 'background:linear-gradient(135deg,#059669,#10b981);color:#fff;'
+            + 'background:#059669;color:#fff;'
             + 'padding:0.9rem 1.6rem;border-radius:14px;font-weight:700;font-size:0.95rem;'
             + 'box-shadow:0 8px 32px rgba(16,185,129,0.4);display:flex;align-items:center;gap:0.6rem;'
             + 'max-width:90vw;text-align:center;';
@@ -32279,7 +32256,7 @@ document.getElementById('jtThemeToggle').addEventListener('click',function(){
 
 /* Kill the shifting rainbow gradient top border */
 .page-container::before {
-    background: linear-gradient(90deg, var(--primary) 0%, rgba(16,185,129,0.15) 100%) !important;
+    background: var(--primary) !important;
     animation: none !important;
     height: 1.5px !important;
 }
@@ -32337,7 +32314,7 @@ h2.section-title {
 }
 
 /* Rocket icon box on ticket purchase — more subdued */
-div[style*="background:linear-gradient(135deg,#f59e0b,#d97706)"][style*="font-size:1.9rem"] {
+div[style*="background:#f59e0b"][style*="font-size:1.9rem"] {
     background: rgba(245,158,11,0.12) !important;
     border: 1.5px solid rgba(245,158,11,0.35) !important;
     box-shadow: 0 4px 20px rgba(245,158,11,0.12) !important;
@@ -33321,7 +33298,7 @@ span[style*="font-size:1.2rem"] {
 
 /* Rainbow shifting top bar */
 .page-container::before {
-    background: linear-gradient(90deg, #10b981 0%, rgba(16,185,129,0.2) 100%) !important;
+    background: #10b981 !important;
     animation: none !important;
     height: 1px !important;
     opacity: 0.6 !important;
