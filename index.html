@@ -32075,6 +32075,37 @@ code,pre{background:var(--jt-surface-2);color:var(--jt-text);border:1px solid va
 :root[data-theme="light"] .jt-theme-toggle .jt-sun{display:none;}
 :root[data-theme="light"] .jt-theme-toggle .jt-moon{display:block;}
 </style>
+<style id="jt-flat-structure">
+/* Flat GitHub / Joytree-panel structure: no glows, shadows, blur or gradients, borders only. Extra :root specificity so it beats the panel's older !important rules */
+:root:root:root :not(#jt-x),:root:root:root :not(#jt-x)::before,:root:root:root :not(#jt-x)::after{box-shadow:none!important;text-shadow:none!important;filter:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+:root:root:root h1::before,:root:root:root h2::before,:root:root:root h3::before,:root:root:root h4::before,:root:root:root .page-title::before,:root:root:root .page-header::before,:root:root:root .page-header::after{content:none!important;display:none!important;}
+:root:root:root .page-container{background:transparent!important;border:0!important;border-radius:0!important;max-width:1100px!important;margin:0 auto!important;padding:20px 16px 48px!important;}
+:root:root:root .page-container::before,:root:root:root .page-container::after{display:none!important;content:none!important;}
+:root:root:root .page-header{text-align:left!important;margin:0 0 18px!important;padding:0 0 14px!important;border-bottom:1px solid var(--jt-border)!important;background:transparent!important;}
+:root:root:root .page-icon{display:none!important;}
+:root:root:root .page-title{font-size:24px!important;font-weight:600!important;letter-spacing:0!important;margin:0 0 4px!important;color:var(--jt-text)!important;}
+:root:root:root .page-description{font-size:14px!important;margin:0!important;color:var(--jt-text-muted)!important;}
+:root:root:root #serversPageContent{max-width:none!important;}
+:root:root:root .navbar{height:52px!important;background:var(--jt-deep)!important;border-bottom:1px solid var(--jt-border)!important;}
+:root:root:root .nav-container{max-width:1100px!important;margin:0 auto!important;padding:0 16px!important;}
+:root:root:root .logo{color:var(--jt-text)!important;font-size:14px!important;letter-spacing:.04em!important;}
+:root:root:root .logo-icon{border:1px solid var(--jt-border)!important;border-radius:6px!important;background:var(--jt-surface)!important;}
+:root:root:root .back-btn-pro{background:var(--jt-btn-bg)!important;color:var(--jt-btn-fg)!important;border:1px solid var(--jt-btn-border)!important;border-radius:6px!important;}
+:root:root:root .glass-card,:root:root:root .card,:root:root:root .dash-card,:root:root:root .server-card,:root:root:root .stat-card,:root:root:root .modal-content,:root:root:root .modal{border-radius:6px!important;background:var(--jt-surface)!important;border:1px solid var(--jt-border)!important;}
+:root:root:root .btn,:root:root:root button.btn,:root:root:root input,:root:root:root select,:root:root:root textarea{border-radius:6px!important;}
+:root:root:root .btn-primary,:root:root:root .btn-primary:hover{box-shadow:none!important;transform:none!important;}
+:root:root:root .message{border-radius:6px!important;padding:12px 14px!important;border:1px solid var(--jt-border)!important;border-left-width:1px!important;}
+:root:root:root .message.error{background:color-mix(in srgb,var(--jt-danger) 10%,var(--jt-bg))!important;border-color:var(--jt-danger)!important;color:var(--jt-danger)!important;}
+:root:root:root .message.success{background:color-mix(in srgb,var(--jt-link) 10%,var(--jt-bg))!important;border-color:var(--jt-link)!important;color:var(--jt-link)!important;}
+:root:root:root .message.info,:root:root:root .message.warning{background:color-mix(in srgb,var(--jt-warning) 10%,var(--jt-bg))!important;border-color:var(--jt-warning)!important;color:var(--jt-warning)!important;}
+:root:root:root .loading-overlay{background:var(--jt-bg)!important;}
+:root:root:root .loading-logo{border:1px solid var(--jt-border)!important;border-radius:8px!important;}
+:root:root:root .gear{opacity:.55!important;}
+:root:root:root body::after,:root:root:root body::before,:root:root:root .page::before,:root:root:root .page::after{background:none!important;}
+:root:root:root h1>span[style*="inline-flex"],:root:root:root h2>span[style*="inline-flex"],:root:root:root h3>span[style*="inline-flex"],:root:root:root h4>span[style*="inline-flex"]{background:transparent!important;border:0!important;width:auto!important;height:auto!important;padding:0!important;border-radius:0!important;}
+:root:root:root .tt-back-link-injected{background:transparent!important;border:0!important;padding:10px 16px 0!important;color:var(--jt-text-muted)!important;}
+</style>
 <button class="jt-theme-toggle" id="jtThemeToggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
 <svg class="jt-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
 <svg class="jt-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
