@@ -42,19 +42,16 @@
 @media (prefers-reduced-motion:reduce){#authPage .jt-side *,#authPage .jt-side{animation:none!important}}
 
 /* ===== context: what this portal is (v2) ===== */
-/* small screens: card under the sign-in box */
-#authPage .jt-about{box-sizing:border-box;width:100%;max-width:560px;margin-top:4px;padding:22px 20px;border:1px solid var(--jt-border,rgba(128,128,128,.25));border-radius:6px;background:var(--jt-btn-hover-bg,rgba(128,128,128,.06));text-align:left}
-#authPage .jt-about__eyebrow{display:flex;align-items:center;gap:8px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#059669}
-#authPage .jt-about__eyebrow span{width:18px;height:2px;border-radius:2px;background:#10b981}
-#authPage .jt-about__title{margin:10px 0 0;font-size:1.25rem;font-weight:700;letter-spacing:-.02em;color:var(--jt-text)}
-#authPage .jt-about__lead{margin:8px 0 18px;font-size:.92rem;line-height:1.6;color:var(--jt-text-muted,rgba(128,128,128,.9))}
-#authPage .jt-about__grid{display:grid;gap:14px}
-#authPage .jt-about__item{display:flex;gap:14px;align-items:flex-start}
-#authPage .jt-about__item i{flex:none;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(16,185,129,.35);border-radius:10px;background:rgba(16,185,129,.1);color:#059669}
-#authPage .jt-about__item svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#authPage .jt-about__item b{display:block;font-size:.95rem;font-weight:600;color:var(--jt-text)}
-#authPage .jt-about__item span{display:block;margin-top:2px;font-size:.84rem;line-height:1.5;color:var(--jt-text-muted,rgba(128,128,128,.9))}
-:root[data-theme="dark"] #authPage .jt-about__eyebrow,:root[data-theme="dark"] #authPage .jt-about__item i{color:#34d399}
+/* small screens: curved solid-green banner at the top (same big-circle technique as the shared auth-switch design, recoloured) */
+#authPage .jt-about{order:-1;position:relative;overflow:hidden;box-sizing:border-box;align-self:stretch;width:calc(100% + 32px);max-width:none;margin:-40px -16px 0;padding:44px 24px 96px;text-align:center;color:#fff}
+#authPage .jt-about::before{content:"";position:absolute;z-index:0;width:1200px;height:1200px;left:30%;bottom:0;transform:translateX(-50%);border-radius:50%;background:linear-gradient(-45deg,#10b981 0%,#047857 100%)}
+#authPage .jt-about__content{position:relative;z-index:1;max-width:520px;margin:0 auto}
+#authPage .jt-about__title{margin:0 0 10px;font-size:1.5rem;font-weight:600;line-height:1.1;color:#fff}
+#authPage .jt-about__lead{margin:0 auto;padding:.4rem 0;font-size:.95rem;line-height:1.55;color:rgba(255,255,255,.92)}
+#authPage .jt-about__chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 16px}
+#authPage .jt-about__chips span{padding:5px 12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.12);font-size:.74rem;font-weight:600;letter-spacing:.02em;color:#fff}
+#authPage .jt-about__btn{display:inline-flex;align-items:center;justify-content:center;height:41px;min-width:130px;padding:0 22px;border:2px solid #fff;border-radius:41px;background:transparent;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-decoration:none;transition:background .3s,transform .3s}
+#authPage .jt-about__btn:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
 @media (min-width:1024px){#authPage .jt-about{display:none}}
 
 /* big screens: same message in the black panel */

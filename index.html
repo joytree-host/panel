@@ -51,7 +51,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
     <title>Joytree Client Side</title>
     <link rel="stylesheet" href="auth.css?v=4">
     <link rel="stylesheet" href="auth-footer.css?v=4">
-    <link rel="stylesheet" href="auth-split.css?v=2">
+    <link rel="stylesheet" href="auth-split.css?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Chart.js for Enhanced Analytics -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -7901,13 +7901,11 @@ input:focus, select:focus, textarea:focus {
             </a>
             <div id="authPageContent" class="jt-auth__body"></div>
             <section class="jt-about" aria-labelledby="jtAboutT">
-                <div class="jt-about__eyebrow"><span></span>About this portal</div>
-                <h2 id="jtAboutT" class="jt-about__title">The client side of Joytree</h2>
-                <p class="jt-about__lead">Joytree hosts your apps, domains and databases. This portal is where customers manage the game servers we run on Pterodactyl panel &mdash; signed in with the same Joytree account.</p>
-                <div class="jt-about__grid">
-                    <div class="jt-about__item"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></i><div><b>One account</b><span>Use your Joytree login, or sign up on joytree.site and you are signed in here automatically.</span></div></div>
-                    <div class="jt-about__item"><i><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"/><path d="M7 7.2h.01M7 16.7h.01"/></svg></i><div><b>Powered by Pterodactyl</b><span>Start, stop and monitor your servers from a Joytree-styled panel.</span></div></div>
-                    <div class="jt-about__item"><i><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg></i><div><b>Linked to Joytree</b><span>Plans, apps and domains stay on the main site; this portal handles your servers.</span></div></div>
+                <div class="jt-about__content">
+                    <h2 id="jtAboutT" class="jt-about__title">The client side of Joytree</h2>
+                    <p class="jt-about__lead">Manage the game servers we run on Pterodactyl panel &mdash; signed in with the same Joytree account you use on joytree.site.</p>
+                    <div class="jt-about__chips"><span>One account</span><span>Powered by Pterodactyl</span><span>Linked to Joytree</span></div>
+                    <a class="jt-about__btn" href="https://joytree.site" target="_blank" rel="noopener">Visit Joytree</a>
                 </div>
             </section>
         </main>
