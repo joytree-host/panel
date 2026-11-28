@@ -66,3 +66,32 @@
   #authPage .jt-side__top{max-width:480px}
   #authPage .jt-side__win{bottom:-190px}
 }
+
+/* ===== v4: structured banner content + brand moved into the banner (small screens) ===== */
+@media (max-width:1023px){
+  #authPage .jt-auth > .jt-auth__brand{display:none}
+  #authPage .jt-about{padding:30px 20px 110px}
+  #authPage .jt-about__content{max-width:540px}
+  #authPage .jt-about__brand{display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;color:#fff;text-decoration:none;text-align:left}
+  #authPage .jt-about__brand img{display:block;width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+  #authPage .jt-about__brand b{display:block;font-size:1.35rem;font-weight:700;letter-spacing:.04em;line-height:1.1}
+  #authPage .jt-about__brand small{display:block;margin-top:3px;font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+  #authPage .jt-about__eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+  #authPage .jt-about__eyebrow::before,#authPage .jt-about__eyebrow::after{content:"";width:18px;height:2px;border-radius:2px;background:rgba(255,255,255,.6)}
+  #authPage .jt-about__title{margin:10px 0 6px;font-size:1.6rem}
+  #authPage .jt-about__lead{font-size:.92rem;padding:.2rem 0 1rem}
+  #authPage .jt-about__cards{display:grid;gap:10px;text-align:left}
+  #authPage .jt-about__card{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(255,255,255,.12)}
+  #authPage .jt-about__card i{flex:none;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(255,255,255,.2);color:#fff}
+  #authPage .jt-about__card svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #authPage .jt-about__card b{display:block;font-size:.95rem;font-weight:600;color:#fff}
+  #authPage .jt-about__card span{display:block;margin-top:2px;font-size:.82rem;line-height:1.45;color:rgba(255,255,255,.85)}
+  #authPage .jt-about__steps-label{margin:20px 0 10px;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+  #authPage .jt-about__steps{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
+  #authPage .jt-about__steps li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:#fff}
+  #authPage .jt-about__steps b{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;border-radius:50%;background:rgba(255,255,255,.14);font-size:.82rem}
+  #authPage .jt-about__steps li:not(:last-child)::after{content:"";position:absolute;top:15px;height:2px;width:calc(33.33% - 34px);background:rgba(255,255,255,.4);margin-left:calc(50% + 0px)}
+  #authPage .jt-about__steps li:nth-child(1)::after{left:calc(16.66% + 17px)}
+  #authPage .jt-about__steps li:nth-child(2)::after{left:calc(50% + 17px)}
+}
+@media (min-width:1024px){#authPage .jt-about__brand{display:none}}
