@@ -51,7 +51,7 @@ document.documentElement.setAttribute('data-theme',t);})();</script>
     <title>Joytree Client Side</title>
     <link rel="stylesheet" href="auth.css?v=4">
     <link rel="stylesheet" href="auth-footer.css?v=4">
-    <link rel="stylesheet" href="auth-garnish.css?v=1">
+    <link rel="stylesheet" href="auth-split.css?v=1">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Chart.js for Enhanced Analytics -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -7890,6 +7890,7 @@ input:focus, select:focus, textarea:focus {
 
     <!-- Auth page: sign in / register / verify code / profile. Styles live in auth.css; content is rendered by loadAuthPage() -->
     <div id="authPage" class="page">
+        <div class="jt-split">
         <main class="jt-auth">
             <a class="jt-auth__brand" href="https://joytree.site" aria-label="Joytree Client Side">
                 <span class="jt-auth__logo"><img src="" data-logo="treetrodactly" alt=""></span>
@@ -7900,6 +7901,30 @@ input:focus, select:focus, textarea:focus {
             </a>
             <div id="authPageContent" class="jt-auth__body"></div>
         </main>
+        <aside class="jt-side" aria-hidden="true">
+            <div class="jt-side__top">
+                <div class="jt-side__who">
+                    <img src="joytree-logo.png?v=2" alt="" width="40" height="40">
+                    <div><strong>Joytree</strong><span>Client area</span></div>
+                </div>
+                <blockquote class="jt-side__quote">&ldquo;Game servers, apps, domains and databases &mdash; all managed from one calm dashboard.&rdquo;</blockquote>
+            </div>
+            <div class="jt-side__win">
+                <div class="jt-side__inner">
+                    <div class="jt-side__bar"><i></i><i></i><i></i><span>panel.joytree.site/servers</span></div>
+                    <div class="jt-side__body">
+                        <div class="jt-side__nav"><b></b><b></b><b></b><b></b></div>
+                        <div class="jt-side__list">
+                            <div class="jt-side__row"><em class="on"></em><span>Minecraft &middot; Survival</span><small>Online</small></div>
+                            <div class="jt-side__row"><em class="on"></em><span>Rust &middot; Wipe Friday</span><small>Online</small></div>
+                            <div class="jt-side__row"><em class="wait"></em><span>Node API &middot; production</span><small>Deploying</small></div>
+                            <div class="jt-side__row"><em class="on"></em><span>Postgres &middot; main</span><small>Online</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        </div>
         <footer class="sf">
         <svg class="sf-art" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 232C120 210 220 214 330 226S560 242 700 228 950 206 1080 220 1170 230 1200 226"/><path d="M0 250C150 236 300 244 450 248S800 238 1000 246 1160 244 1200 242" opacity=".6"/><path d="M600 232V150M600 190L574 168M600 176L628 154M600 160L584 142M600 232C590 246 570 250 552 254M600 232C612 246 634 250 650 254"/><circle cx="600" cy="112" r="40"/><circle cx="566" cy="136" r="28"/><circle cx="636" cy="132" r="30"/><circle cx="600" cy="84" r="24"/><rect x="210" y="150" width="80" height="82" rx="6"/><path d="M210 177H290M210 204H290"/><ellipse cx="120" cy="170" rx="34" ry="10"/><path d="M86 170V212C86 224 154 224 154 212V170M86 191C86 203 154 203 154 191"/><rect x="900" y="150" width="110" height="76" rx="8"/><path d="M900 170H1010"/></svg>
         <div class="sf-top"><div class="sf-brand">
