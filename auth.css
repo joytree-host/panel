@@ -828,3 +828,33 @@
 #authPage .jt-auth-social__item--brand  .jt-auth-social__mark { border-right-color: #047857 !important; }
 #authPage .jt-auth-social__item--github .jt-auth-social__mark { border-right-color: #2b3036 !important; }
 #authPage .jt-auth-social__item--google .jt-auth-social__mark { border-right-color: #2f6fd6 !important; }
+
+/* ===== v5: social buttons = the Joytree site's compact Primer-style buttons =====
+   (light #f6f8fa / dark #212830 surface, 1px border, 6px radius, 36px tall, icon + label centred inline).
+   Same order and positions; only the look changes. */
+#authPage .jt-auth-social { gap: 8px; }
+#authPage .jt-auth-social__item.jt-auth-social__item.jt-auth-social__item {
+  box-sizing: border-box; width: 100%; height: auto; min-height: 36px; margin: 0; padding: 5px 16px;
+  display: flex; align-items: center; justify-content: center; gap: 8px; overflow: visible;
+  background: #f6f8fa !important; color: #1f2328 !important; -webkit-text-fill-color: #1f2328 !important;
+  border: 1px solid #d0d7de !important; border-radius: 6px !important;
+  box-shadow: 0 1px 0 rgba(31,35,40,.04) !important; transform: none !important;
+  font: 600 14px/20px var(--font-body, 'DM Sans', system-ui, sans-serif) !important;
+}
+:root[data-theme="dark"] #authPage .jt-auth-social__item.jt-auth-social__item.jt-auth-social__item {
+  background: #212830 !important; color: #f0f6fc !important; -webkit-text-fill-color: #f0f6fc !important;
+  border-color: #3d444d !important; box-shadow: none !important;
+}
+#authPage .jt-auth-social__item.jt-auth-social__item.jt-auth-social__item:hover { background: #eaeef2 !important; border-color: #afb8c1 !important; box-shadow: 0 1px 0 rgba(31,35,40,.04) !important; transform: none !important; }
+:root[data-theme="dark"] #authPage .jt-auth-social__item.jt-auth-social__item.jt-auth-social__item:hover { background: #262c36 !important; border-color: #656c76 !important; }
+#authPage .jt-auth-social__item.jt-auth-social__item.jt-auth-social__item:active { background: #e1e6eb !important; box-shadow: none !important; transform: none !important; }
+:root[data-theme="dark"] #authPage .jt-auth-social__item.jt-auth-social__item.jt-auth-social__item:active { background: #1c2128 !important; }
+
+/* icon: plain inline glyph, no cell */
+#authPage .jt-auth-social__item .jt-auth-social__mark {
+  flex: none; width: auto; height: auto; margin: 0; padding: 0;
+  background: transparent !important; border: 0 !important; border-radius: 0 !important; color: inherit;
+}
+#authPage .jt-auth-social__item .jt-auth-social__mark svg,
+#authPage .jt-auth-social__item .jt-auth-social__mark img { display: block; width: 18px; height: 18px; object-fit: contain; }
+#authPage .jt-auth-social__item .jt-auth-social__label { flex: none; padding: 0; color: inherit; font: inherit; }
