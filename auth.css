@@ -741,3 +741,50 @@
     gap: 6px;
   }
 }
+
+/* ===== Joytree 3D button style (same as the dashboard "Invite member" button) =====
+   solid green, 1.5px darker edge, 10px radius, inset top highlight + 2px bottom bevel,
+   lifts 1px on hover, presses 1px on click. Light + dark. */
+#authPage .jt-auth-cta--primary,
+#authPage .jt-auth-social__item {
+  --s-edge: #047857;
+  --s-edge-hover: #065f46;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 2px 0 var(--s-edge) !important;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease !important;
+}
+#authPage .jt-auth-cta--primary {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: #059669 !important;
+  background-image: none !important;
+  border: 1.5px solid #047857 !important;
+}
+#authPage .jt-auth-cta--primary:not(:disabled):hover,
+#authPage .jt-auth-social__item:hover {
+  transform: translateY(-1px);
+  border-color: var(--s-edge-hover) !important;
+  box-shadow: 0 2px 0 var(--s-edge-hover) !important;
+}
+#authPage .jt-auth-cta--primary:not(:disabled):hover { background: #047857 !important; --s-edge-hover: #065f46; }
+#authPage .jt-auth-cta--primary:not(:disabled):active,
+#authPage .jt-auth-social__item:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 0 var(--s-edge) !important;
+}
+#authPage .jt-auth-cta--primary:disabled { transform: none; box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 2px 0 var(--s-edge) !important; }
+
+#authPage .jt-auth-social__item { border-width: 1.5px !important; border-style: solid !important; border-color: var(--s-edge) !important; }
+#authPage .jt-auth-social__item:hover { background: var(--s-hover) !important; }
+#authPage .jt-auth-social__item--brand  { --s-bg: #059669; --s-hover: #047857; --s-edge: #047857; --s-edge-hover: #065f46; --s-fg: #fff; }
+#authPage .jt-auth-social__item--github { --s-bg: #3d444d; --s-hover: #343a42; --s-edge: #2b3036; --s-edge-hover: #1f2328; --s-fg: #fff; }
+#authPage .jt-auth-social__item--google { --s-bg: #4285f4; --s-hover: #3b78e7; --s-edge: #2f6fd6; --s-edge-hover: #2a62c2; --s-fg: #fff; }
+:root[data-theme="light"] #authPage .jt-auth-social__item--github { --s-bg: #24292f; --s-hover: #1b1f23; --s-edge: #0d1117; --s-edge-hover: #010409; }
+
+/* icon cell follows the new radius + edge */
+#authPage .jt-auth-social__mark {
+  border: 0 !important;
+  border-right: 1.5px solid var(--s-edge) !important;
+  border-radius: 8.5px 0 0 8.5px !important;
+}
