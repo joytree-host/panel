@@ -21,3 +21,13 @@
 #authPage .jt-auth__logo{border:0;background:transparent;border-radius:0}
 #authPage .jt-auth__logo img{object-fit:contain}
 #authPage .jt-auth-social__mark--logo img{display:block;width:28px;height:28px;object-fit:contain;background:transparent}
+
+/* ===== v5: lighter footer, same green family as the banner / Joytree site; shorter ===== */
+#authPage .sf{background:linear-gradient(165deg,#0b6b50 0%,#059669 58%,#0aa573 100%);padding:36px 22px 120px}
+#authPage .sf::before{opacity:.45}
+#authPage .sf-art{height:120px;color:rgba(255,255,255,.34)}
+#authPage .sf-social a{width:40px;height:40px;border:1.5px solid rgba(255,255,255,.4);border-radius:10px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 rgba(4,70,50,.45);transition:background .15s,transform .15s}
+#authPage .sf-social a:hover{background:rgba(255,255,255,.28);color:#fff;transform:translateY(-1px)}
+#authPage .sf-cols{gap:20px 24px}
+#authPage .sf-bottom{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2)}
+@media (min-width:721px){#authPage .sf{padding-bottom:130px}#authPage .sf-art{height:140px}}
