@@ -129,3 +129,15 @@
   #authPage .jt-split .jt-about{width:calc(100% + 112px);margin:-56px -56px 0;padding:44px 56px 120px}
   #authPage .jt-side__win{bottom:-150px}
 }
+
+/* ===== v7: compact hero, plain text only (no cards, no steps) ===== */
+#authPage .jt-about .jt-about__title{color:#fff !important;-webkit-text-fill-color:#fff;margin:0 0 6px;font-size:1.5rem}
+#authPage .jt-about .jt-about__lead{color:rgba(255,255,255,.94);padding:.2rem 0 .6rem;font-size:.92rem;line-height:1.5}
+#authPage .jt-about__facts{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px}
+#authPage .jt-about__facts li{font-size:.86rem;line-height:1.45;color:rgba(255,255,255,.88)}
+#authPage .jt-about__facts b{font-weight:700;color:#fff}
+#authPage .jt-about__brand{margin-bottom:14px}
+#authPage .jt-about__brand img{width:48px;height:48px}
+#authPage .jt-about{padding-top:24px;padding-bottom:84px}
+@media (min-width:900px){#authPage .jt-split .jt-about{padding:28px 28px 90px}}
+@media (min-width:1200px){#authPage .jt-split .jt-about{padding:34px 56px 100px}}
