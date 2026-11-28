@@ -52,7 +52,7 @@
 #authPage .jt-about__chips span{padding:5px 12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.12);font-size:.74rem;font-weight:600;letter-spacing:.02em;color:#fff}
 #authPage .jt-about__btn{display:inline-flex;align-items:center;justify-content:center;height:41px;min-width:130px;padding:0 22px;border:2px solid #fff;border-radius:41px;background:transparent;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-decoration:none;transition:background .3s,transform .3s}
 #authPage .jt-about__btn:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
-@media (min-width:900px){#authPage .jt-about{display:none}}
+
 
 /* big screens: same message in the black panel */
 @media (min-width:900px){
@@ -68,7 +68,7 @@
 }
 
 /* ===== v4: structured banner content + brand moved into the banner (small screens) ===== */
-@media (max-width:899px){
+@media all{
   #authPage .jt-auth > .jt-auth__brand{display:none}
   #authPage .jt-about{padding:30px 20px 110px}
   #authPage .jt-about__content{max-width:540px}
@@ -90,11 +90,11 @@
   #authPage .jt-about__steps{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
   #authPage .jt-about__steps li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:#fff}
   #authPage .jt-about__steps b{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;border-radius:50%;background:rgba(255,255,255,.14);font-size:.82rem}
-  #authPage .jt-about__steps li:not(:last-child)::after{content:"";position:absolute;top:15px;height:2px;width:calc(33.33% - 34px);background:rgba(255,255,255,.4);margin-left:calc(50% + 0px)}
+  #authPage .jt-about__steps li:not(:last-child)::after{content:"";position:absolute;top:15px;height:2px;width:calc(33.33% - 34px);background:rgba(255,255,255,.4)}
   #authPage .jt-about__steps li:nth-child(1)::after{left:calc(16.66% + 17px)}
   #authPage .jt-about__steps li:nth-child(2)::after{left:calc(50% + 17px)}
 }
-@media (min-width:900px){#authPage .jt-about__brand{display:none}}
+
 
 /* ===== v5: works at every width (phones, tablets, phone "desktop site" mode ~980px) ===== */
 /* banner circle scales with the screen so the green always reaches both edges */
@@ -111,4 +111,21 @@
   #authPage .jt-side{padding:40px 36px}
   #authPage .jt-side__title{font-size:1.6rem}
   #authPage .jt-side__win{left:8%;width:110%;bottom:-210px}
+}
+
+/* ===== v6: banner on desktop too, tidy stacking ===== */
+#authPage .jt-about__brand{display:flex;justify-content:center;width:max-content;margin:0 auto 22px}
+#authPage .jt-about__eyebrow{display:flex;justify-content:center}
+#authPage .jt-about__content{width:100%}
+@media (min-width:900px){
+  /* banner fills the top of the form card; card clips it to the rounded corners */
+  #authPage .jt-split .jt-auth{overflow:hidden;justify-content:flex-start}
+  #authPage .jt-split .jt-about{width:calc(100% + 56px);margin:-40px -28px 0;padding:36px 28px 110px}
+  /* black panel keeps the headline + dashboard mock; the detailed copy lives in the banner now */
+  #authPage .jt-side__lead,#authPage .jt-side__points{display:none}
+  #authPage .jt-side__win{bottom:-120px}
+}
+@media (min-width:1200px){
+  #authPage .jt-split .jt-about{width:calc(100% + 112px);margin:-56px -56px 0;padding:44px 56px 120px}
+  #authPage .jt-side__win{bottom:-150px}
 }
